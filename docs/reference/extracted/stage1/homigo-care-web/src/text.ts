@@ -1,0 +1,32 @@
+// Urdu is a draft: have a fluent speaker review it before launch.
+export const text = {
+ en: { home:'Home', about:'About', contact:'Contact', join:'Join the community', tag:'Because Care Begins at Home',
+  hero:'Building a more connected healthcare future, together.',
+  sub:'We are building a community of students and healthcare professionals in Islamabad and Rawalpindi.',
+  how:'How joining works', steps:['Create your account','Add your profile and documents','Assessment or interview, if needed','Review and decision'],
+  soon:'Registration opens in the next stage. Leave your details today.', plan:'Planned services', planned:'Planned',
+  services:['Doctors','Nurses','Lab tests','Pharmacy','Hospital support'],
+  aboutText:'HOMIGO CARE is a developing healthcare initiative. We invite people to join, share their qualifications and have them reviewed. Patient services are planned and not yet available. Our review is internal and is not a government licence.',
+  name:'Full name', reach:'Email or mobile', kind:'I am', msg:'Message (optional)', ok:'You may contact me about this', send:'Send',
+  kinds:{interest:'Interested in joining',student:'A student',professional:'A healthcare professional',institution:'An institution',general:'Asking a question',support:'Needing support'},
+  done:'Received. Your reference is', fail:'Not sent. Check your connection and try again.', setup:'The form is not connected to the database yet.',
+  privacy:'Privacy', terms:'Terms', draft:'Draft awaiting legal review.',
+  privacyText:'We collect the name, contact and message you send, only to reply to you.',
+  termsText:'Sending a form is not a membership, booking or job offer.',
+  emergency:'HOMIGO CARE does not provide emergency services. In an emergency, go to the nearest hospital.' },
+ ur: { home:'ہوم', about:'تعارف', contact:'رابطہ', join:'کمیونٹی میں شامل ہوں', tag:'کیونکہ دیکھ بھال گھر سے شروع ہوتی ہے',
+  hero:'مل کر صحت کا ایک بہتر جڑا ہوا مستقبل۔',
+  sub:'ہم اسلام آباد اور راولپنڈی میں طلبہ اور ہیلتھ کیئر ماہرین کی کمیونٹی بنا رہے ہیں۔',
+  how:'شامل ہونے کا طریقہ', steps:['اکاؤنٹ بنائیں','پروفائل اور دستاویزات دیں','ضرورت ہو تو ٹیسٹ یا انٹرویو','جائزہ اور فیصلہ'],
+  soon:'رجسٹریشن اگلے مرحلے میں کھلے گی۔ آج اپنی تفصیل چھوڑ دیں۔', plan:'منصوبہ شدہ سروسز', planned:'جلد',
+  services:['ڈاکٹر','نرس','لیب ٹیسٹ','فارمیسی','ہسپتال میں مدد'],
+  aboutText:'ہومیگو کیئر ایک زیرِ تعمیر ہیلتھ کیئر منصوبہ ہے۔ مریضوں کی سروسز ابھی دستیاب نہیں۔ ہمارا جائزہ اندرونی ہے، سرکاری لائسنس نہیں۔',
+  name:'پورا نام', reach:'ای میل یا موبائل', kind:'میں ہوں', msg:'پیغام (اختیاری)', ok:'اس بارے میں مجھ سے رابطہ کر سکتے ہیں', send:'بھیجیں',
+  kinds:{interest:'شمولیت میں دلچسپی',student:'طالب علم',professional:'ہیلتھ کیئر ماہر',institution:'ادارہ',general:'سوال',support:'مدد درکار'},
+  done:'موصول ہو گیا۔ آپ کا حوالہ نمبر:', fail:'نہیں بھیجا گیا۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔', setup:'فارم ابھی ڈیٹا بیس سے جڑا نہیں۔',
+  privacy:'پرائیویسی', terms:'شرائط', draft:'مسودہ، قانونی جائزہ باقی ہے۔',
+  privacyText:'آپ کا نام، رابطہ اور پیغام صرف جواب دینے کے لیے لیا جاتا ہے۔',
+  termsText:'فارم بھیجنا ممبرشپ، بکنگ یا ملازمت کی پیشکش نہیں۔',
+  emergency:'ہومیگو کیئر ایمرجنسی سروس نہیں دیتا۔ ایمرجنسی میں قریبی ہسپتال جائیں۔' }
+}
+export type T = typeof text.en
