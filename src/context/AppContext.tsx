@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { SITE_CONTENT, type Locale, type SiteCopy } from '../content/siteContent';
+import { DESIGN_LIST, getDesignMeta, type DesignId, type DesignMeta } from '../config/designs';
 import { recordPolicyConsent } from '../lib/enquiries';
 
 export type ThemeMode = 'light' | 'dark';
@@ -7,6 +8,7 @@ export type ThemeMode = 'light' | 'dark';
 const STORAGE_KEYS = {
   lang: 'hc_lang',
   theme: 'hc_theme',
+  design: 'hc_design',
   analytics: 'hc_cookie_analytics',
   subjectRef: 'hc_consent_subject',
 } as const;
@@ -43,12 +45,15 @@ interface AppContextValue {
   lang: Locale;
   dir: 'ltr' | 'rtl';
   theme: ThemeMode;
+  design: DesignId;
+  designMeta: DesignMeta;
   copy: SiteCopy;
   isOnline: boolean;
   cookieAnalytics: boolean;
   setLang: (next: Locale) => void;
   toggleLang: () => void;
   toggleTheme: () => void;
+  setDesign: (next: DesignId) => void;
   setCookieAnalytics: (granted: boolean) => Promise<'saved' | 'not_configured' | 'error'>;
 }
 
@@ -63,10 +68,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = readStorage(STORAGE_KEYS.theme);
     if (saved === 'dark' || saved === 'light') return saved;
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
     return 'light';
+  });
+
+  const [design, setDesignState] = useState<DesignId>(() => {
+    const saved = readStorage(STORAGE_KEYS.design);
+    if (saved && DESIGN_LIST.some((d) => d.id === saved)) {
+      return saved as DesignId;
+    }
+    return 'editorial';
   });
 
   const [cookieAnalytics, setCookieAnalyticsState] = useState<boolean>(() => {
@@ -97,6 +107,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
+    document.documentElement.dataset.design = design;
+    writeStorage(STORAGE_KEYS.design, design);
+  }, [design]);
+
+  useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
     window.addEventListener('online', onOnline);
@@ -110,6 +125,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((next: Locale) => setLangState(next), []);
   const toggleLang = useCallback(() => setLangState((prev) => (prev === 'en' ? 'ur' : 'en')), []);
   const toggleTheme = useCallback(() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light')), []);
+  const setDesign = useCallback((next: DesignId) => setDesignState(next), []);
 
   const setCookieAnalytics = useCallback(
     async (granted: boolean): Promise<'saved' | 'not_configured' | 'error'> => {
@@ -121,20 +137,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [lang],
   );
 
+  const designMeta = useMemo(() => getDesignMeta(design), [design]);
+
   const value = useMemo<AppContextValue>(
     () => ({
       lang,
       dir,
       theme,
+      design,
+      designMeta,
       copy: SITE_CONTENT[lang],
       isOnline,
       cookieAnalytics,
       setLang,
       toggleLang,
       toggleTheme,
+      setDesign,
       setCookieAnalytics,
     }),
-    [lang, dir, theme, isOnline, cookieAnalytics, setLang, toggleLang, toggleTheme, setCookieAnalytics],
+    [lang, dir, theme, design, designMeta, isOnline, cookieAnalytics, setLang, toggleLang, toggleTheme, setDesign, setCookieAnalytics],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

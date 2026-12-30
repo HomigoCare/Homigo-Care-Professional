@@ -3,12 +3,15 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ClipboardList, Shield } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { StatusNotice } from '../components/StatusNotice';
+import { GuideCharacter } from '../components/AnimatedSvgs';
+import { PATHWAY_CHARACTER_MAP, PATHWAY_OBJECT_MAP } from '../config/designs';
 import type { PathwayItem } from '../content/siteContent';
 
 export function JoinPage() {
-  const { copy, dir } = useApp();
+  const { copy, dir, designMeta, lang } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const arrowClass = dir === 'rtl' ? 'rotate-180' : '';
+  const { cardRadius, border, surface, surfaceAlt, headingFont, btnRadius } = designMeta.styles;
 
   const trackParam = searchParams.get('track');
   const activeId: PathwayItem['id'] = useMemo(() => {
@@ -17,6 +20,8 @@ export function JoinPage() {
   }, [copy.join.pathways, trackParam]);
 
   const active = copy.join.pathways.find((p) => p.id === activeId) ?? copy.join.pathways[0];
+  const characterSrc = PATHWAY_CHARACTER_MAP[active.id] ?? '/assets/characters/doctor-female-senior.webp';
+  const objectSrc = PATHWAY_OBJECT_MAP[active.id] ?? '/assets/objects/obj-stethoscope.webp';
 
   function selectTrack(id: PathwayItem['id']) {
     setSearchParams({ track: id }, { replace: true });
@@ -28,7 +33,7 @@ export function JoinPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
           {copy.join.kicker}
         </p>
-        <h1 className="text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white">
+        <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
           {copy.join.title}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
@@ -44,7 +49,7 @@ export function JoinPage() {
       <div
         role="tablist"
         aria-label={copy.join.kicker}
-        className="mt-8 flex flex-wrap gap-2 border-b border-[#DCE6E8] pb-3 dark:border-[#1E3E46]"
+        className={`mt-8 flex flex-wrap gap-2 border-b pb-3 ${border}`}
       >
         {copy.join.pathways.map((pathway) => {
           const isSelected = pathway.id === active.id;
@@ -57,10 +62,10 @@ export function JoinPage() {
               aria-controls={`panel-${pathway.id}`}
               id={`tab-${pathway.id}`}
               onClick={() => selectTrack(pathway.id)}
-              className={`min-h-[48px] rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-[48px] border px-4 py-2 text-sm font-semibold transition-colors ${btnRadius} ${
                 isSelected
                   ? 'border-[#065664] bg-[#065664] text-white dark:border-[#27B3BC] dark:bg-[#0D8C93] dark:text-white'
-                  : 'border-[#DCE6E8] bg-white text-[#3C4F57] hover:border-[#0D8C93] hover:text-[#065664] dark:border-[#1E3E46] dark:bg-[#0F262C] dark:text-[#C5DCE0] dark:hover:border-[#27B3BC]'
+                  : `${border} ${surface} text-[#3C4F57] hover:border-[#0D8C93] hover:text-[#065664] dark:text-[#C5DCE0] dark:hover:border-[#27B3BC]`
               }`}
             >
               {pathway.title}
@@ -69,19 +74,27 @@ export function JoinPage() {
         })}
       </div>
 
-      {/* Active pathway detail panel */}
+      {/* Active pathway detail panel with transparent cutout & 3D object */}
       <section
         role="tabpanel"
         id={`panel-${active.id}`}
         aria-labelledby={`tab-${active.id}`}
-        className="mt-6 rounded-3xl border border-[#DCE6E8] bg-white p-6 sm:p-9 dark:border-[#1E3E46] dark:bg-[#0F262C]"
+        className={`mt-6 overflow-hidden border ${border} ${surface} ${cardRadius} p-6 sm:p-9`}
       >
-        <div className="flex flex-col gap-4 border-b border-[#E4ECEE] pb-6 md:flex-row md:items-start md:justify-between dark:border-[#1E3E46]">
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#0D8C93] dark:text-[#5CD3DA]">
-              {active.statusLabel}
-            </p>
-            <h2 className="text-2xl font-bold text-[#0A3F4A] sm:text-3xl dark:text-white">
+        <div className="grid grid-cols-1 gap-8 border-b border-[#E4ECEE] pb-8 lg:grid-cols-12 lg:items-center dark:border-[#1E3E46]">
+          <div className="space-y-3 lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <img
+                src={objectSrc}
+                alt=""
+                aria-hidden="true"
+                className="h-12 w-12 shrink-0 rounded-xl border border-[#DCE6E8] bg-[#F5F8F9] object-contain p-1 dark:border-[#24464F] dark:bg-[#0B1F24]"
+              />
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#0D8C93] dark:text-[#5CD3DA]">
+                {active.statusLabel}
+              </p>
+            </div>
+            <h2 className={`${headingFont} text-2xl font-bold text-[#0A3F4A] sm:text-3xl dark:text-white`}>
               {active.title}
             </h2>
             <p className="text-sm font-medium text-[#3C4F57] dark:text-[#B8D0D5]">
@@ -90,14 +103,40 @@ export function JoinPage() {
             <p className="max-w-2xl text-sm leading-relaxed text-[#52656E] dark:text-[#A6C0C5]">
               {active.audience}
             </p>
+            <div className="pt-2">
+              <Link
+                to={`/contact?kind=${active.id}`}
+                className={`inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 bg-[#FF7D43] px-5 text-sm font-semibold text-[#1F2D33] transition-colors hover:bg-[#F26B30] ${btnRadius}`}
+              >
+                <span>{copy.join.startInterestCta}</span>
+                <ArrowRight className={`h-4 w-4 ${arrowClass}`} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <Link
-            to={`/contact?kind=${active.id}`}
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF7D43] px-5 text-sm font-semibold text-[#1F2D33] transition-colors hover:bg-[#F26B30]"
-          >
-            <span>{copy.join.startInterestCta}</span>
-            <ArrowRight className={`h-4 w-4 ${arrowClass}`} aria-hidden="true" />
-          </Link>
+
+          <div className={`relative flex flex-col items-center justify-end overflow-hidden border ${border} ${surfaceAlt} ${cardRadius} lg:col-span-5`}>
+            <div className="flex w-full items-end justify-center px-4 pt-5">
+              {active.id === 'student' ? (
+                <GuideCharacter
+                  variant="student-video"
+                  alt={lang === 'ur' ? 'طلبہ کی ویڈیو رہنمائی کی اینیمیٹڈ مثال' : 'Animated illustration of healthcare student preparing video introduction'}
+                  className="h-64 w-auto sm:h-72"
+                />
+              ) : (
+                <img
+                  src={characterSrc}
+                  alt={lang === 'ur' ? `${active.title} کی مثالی تصویر` : `Illustrative visual representing ${active.title} pathway`}
+                  className="h-64 w-auto select-none object-contain object-bottom drop-shadow-[0_14px_26px_rgba(6,86,100,0.14)] sm:h-72"
+                  loading="lazy"
+                />
+              )}
+            </div>
+            <p className="w-full border-t border-[#DCE6E8]/70 bg-white/80 px-3 py-2 text-center text-[11px] text-[#52656E] backdrop-blur-sm dark:border-[#1E3E46] dark:bg-[#0A1E23]/80 dark:text-[#A6C0C5]">
+              {lang === 'ur'
+                ? 'مثالی برانڈ کردار — حقیقی امیدوار نہیں'
+                : 'Illustrative pathway visual · Not a real applicant'}
+            </p>
+          </div>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -116,7 +155,7 @@ export function JoinPage() {
             </ul>
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-[#E4ECEE] bg-[#F5F8F9] p-5 sm:p-6 dark:border-[#1E3E46] dark:bg-[#0B1F24]">
+          <div className={`space-y-4 border ${border} ${surfaceAlt} ${cardRadius} p-5 sm:p-6`}>
             <h3 className="flex items-center gap-2 text-base font-semibold text-[#0A3F4A] dark:text-white">
               <Shield className="h-5 w-5 text-[#065664] dark:text-[#5CD3DA]" aria-hidden="true" />
               <span>{copy.join.assessmentHeading}</span>
@@ -124,6 +163,12 @@ export function JoinPage() {
             <p className="text-sm leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
               {active.assessmentNote}
             </p>
+            <img
+              src={active.id === 'student' ? '/assets/workflow/video-guide.webp' : '/assets/workflow/five-stage-path.webp'}
+              alt={lang === 'ur' ? 'جائزے اور تصدیق کے مراحل' : 'Verification and assessment stages visual'}
+              className="mt-2 aspect-[16/9] w-full rounded-xl border border-[#DCE6E8]/70 object-cover dark:border-[#1E3E46]"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

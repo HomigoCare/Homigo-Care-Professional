@@ -15,10 +15,11 @@ import {
 import { useApp } from '../context/AppContext';
 import { subscribeNewsletter } from '../lib/enquiries';
 import { BrandMark } from './BrandMark';
+import { DesignSwitcher } from './DesignSwitcher';
 import { StatusNotice } from './StatusNotice';
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { copy, lang, theme, toggleLang, toggleTheme, isOnline } = useApp();
+  const { copy, lang, theme, designMeta, toggleLang, toggleTheme, isOnline } = useApp();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
@@ -78,13 +79,13 @@ export function Layout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F8F9] text-[#1F2D33] dark:bg-[#08181C] dark:text-[#EDF5F6]">
+    <div className={`flex min-h-screen flex-col text-[#1F2D33] transition-colors duration-300 dark:text-[#EDF5F6] ${designMeta.styles.pageBg}`}>
       <a href="#main-content" className="skip-link">
         {copy.skipToContent}
       </a>
 
       {/* Header: Desktop 3-zone top bar / Mobile compact 52px bar */}
-      <header className="sticky top-0 z-40 border-b border-[#DCE6E8]/90 bg-white/95 backdrop-blur-md dark:border-[#1E3E46] dark:bg-[#0A1E23]/95">
+      <header className={`sticky top-0 z-40 transition-colors duration-300 ${designMeta.styles.headerSurface}`}>
         <div className="mx-auto flex h-[52px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[68px] lg:px-8">
           {/* Zone 1: Brand mark */}
           <Link to="/" className="flex shrink-0 items-center rounded-lg py-1" aria-label={copy.brand}>
@@ -94,22 +95,33 @@ export function Layout({ children }: { children: ReactNode }) {
 
           {/* Zone 2: Desktop primary links */}
           <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `relative whitespace-nowrap py-2 text-[14px] font-medium transition-colors ${
-                    isActive
-                      ? 'text-[#065664] after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:bg-[#0D8C93] dark:text-[#5CD3DA] dark:after:bg-[#27B3BC]'
-                      : 'text-[#3C4F57] hover:text-[#065664] dark:text-[#C5DCE0] dark:hover:text-white'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {navItems.map((item) => {
+              const activeAccentMap: Record<string, string> = {
+                default: 'after:bg-[#0D8C93] dark:after:bg-[#27B3BC]',
+                editorial: 'after:bg-[#065664] dark:after:bg-[#5CD3DA]',
+                swiss: 'after:bg-[#FF7D43] dark:after:bg-[#FF7D43]',
+                humanist: 'after:bg-[#0D8C93] dark:after:bg-[#5CD3DA]',
+                executive: 'after:bg-[#FEB83C] dark:after:bg-[#FEB83C]',
+                glass: 'after:bg-[#27B3BC] dark:after:bg-[#27B3BC]',
+              };
+              const activeUnderline = activeAccentMap[designMeta.id] ?? activeAccentMap.default;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `relative whitespace-nowrap py-2 text-[14px] font-medium transition-colors ${
+                      isActive
+                        ? `text-[#065664] after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] ${activeUnderline} dark:text-[#5CD3DA]`
+                        : 'text-[#3C4F57] hover:text-[#065664] dark:text-[#C5DCE0] dark:hover:text-white'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              );
+            })}
           </nav>
 
           {/* Zone 3: Desktop primary CTA + quiet utility */}
@@ -138,7 +150,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </button>
             <Link
               to="/join"
-              className="ms-1 inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#FF7D43] px-4 text-sm font-semibold text-[#1F2D33] transition-colors hover:bg-[#F26B30]"
+              className={`ms-1 inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap bg-[#FF7D43] px-4 text-sm font-semibold text-[#1F2D33] transition-colors hover:bg-[#F26B30] ${designMeta.styles.btnRadius}`}
             >
               {copy.nav.joinCta}
             </Link>
@@ -258,8 +270,8 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      {/* Footer: Calm Dark Teal */}
-      <footer className="mt-20 border-t border-[#165865] bg-[#0A3F4A] pb-[84px] text-[#E6F2F4] lg:pb-12 dark:bg-[#062329]">
+      {/* Footer: Design-synced Calm Dark Teal */}
+      <footer className={`mt-20 pb-[84px] text-[#E6F2F4] transition-colors duration-300 lg:pb-12 ${designMeta.styles.footerBg}`}>
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand + notices */}
@@ -449,6 +461,9 @@ export function Layout({ children }: { children: ReactNode }) {
           })}
         </div>
       </nav>
+
+      {/* Floating 6-Design Studio Switcher (unobtrusive, clear of mobile bottom bar) */}
+      <DesignSwitcher />
     </div>
   );
 }

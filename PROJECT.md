@@ -72,21 +72,27 @@
   - All 5 Design System hero kits (`D1 Editorial`, `D2 Swiss`, `D3 Humanist`, `D4 Executive`, `D5 Glass`) visually inspected — crisp magazine-grade white-first quality.
   - `02-animated/` uses 6 transparent PNG sprite sheets + 7 animated pure-CSS SVG + 7 GIF loops (zero `.webm` videos needed to build smooth animations; optional upgrade later).
 
+- [x] **6-Design Live Theme System (1 Classic Default + 5 New White-First Luxury Designs):**
+  - Optimized curated subset from `AI-Assets/Output/` (`59 MB`) into **`/public/assets/` (`3.4 MB`)** with FFmpeg `libwebp_anim` + ImageMagick (`5` transparent ping-pong animated WebP character guides + static reduced-motion posters, `6` pure-CSS animated SVGs, `20` design hero/section WebPs, `12` transparent Pakistani cutouts, `13` workflow visuals, `7` state illustrations, `7` 3D studio objects, `5` ecosystem visuals, `6` backgrounds).
+  - Built `/src/config/designs.ts`, `/src/components/AnimatedSvgs.tsx`, `/src/components/DesignSwitcher.tsx` (floating unobtrusive slide-over drawer keeping top bar strictly 3 zones), and `/src/components/HomeDesigns.tsx` (`DefaultHomeView`, `EditorialHomeView`, `SwissHomeView`, `HumanistHomeView`, `ExecutiveHomeView`, `GlassHomeView`).
+  - Synced `Layout.tsx`, `AboutPage.tsx`, `JoinPage.tsx`, `TeamPage.tsx`, `FamiliesPage.tsx`, `ContactPage.tsx`, `PoliciesPage.tsx`, and `NotFoundPage.tsx` with active `designMeta` styles, official brand logos, transparent cutouts, `guide-student-video`, `guide-doctor-review`, and state illustrations (`state-empty-search`, `state-confidential`, `state-pending`, `state-success`, `state-404`).
+  - Added static Tailwind `after:bg-*` lookup table in `Layout.tsx`, hid duplicate native webkit search cancel `×` button in `ContactPage.tsx`, and grounded caption bars/guides flush in `JoinPage.tsx` & `ContactPage.tsx`.
+  - **Verification (Playwright CLI + unit tests):** `default` + all 5 new designs (`editorial`, `swiss`, `humanist`, `executive`, `glass`), `/join?track=student`, `/contact` empty FAQ, Urdu RTL Dark Mode, Mobile `390x844` — `0` broken images, `0` horizontal overflow, `0` console errors/warnings; unit tests **10/10 passed**.
+  - **Live Supabase Check:** `POST` to `public.enquiries` succeeded live with **HTTP `201 Created`** and returned tracking reference `HC-E080578E` (delete this diagnostic row from Supabase Table Editor when convenient).
+
 ## 6. Pending (Action Required / Next Phases)
 - [x] **AI Studio Secrets connected (`VITE_*` verified live in Vite dev server):** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_TURNSTILE_SITE_KEY` are set and active; `VITE_ENABLE_EDGE_ENQUIRY` is currently `false` (direct insert-only RLS mode).
-- [ ] **5 New Professional White-First Luxury Design Switcher (assets ready! waiting for user go-ahead):** Copy optimized subset from `AI-Assets/Output/` into `public/assets/` (keep mobile bundle lean!) and build the live Design 1–5 selector transforming layout, palette accents, typography, motion, and mapped assets globally — replacing old PDF screen styling.
-- [ ] **Optional `assets02.md`? Not needed for Phase 1.** 120/120 assets are already sufficient; optional later upgrades only if wanting true `.webm` alpha character videos or vector SVG official logo mark.
-- [ ] **Run SQL migrations in Supabase Dashboard → SQL Editor (REQUIRED NOW):** Live check returned `404 PGRST205` (`Could not find the table 'public.enquiries' in the schema cache`) for `enquiries`, `policy_consents`, and `newsletter_subscriptions`. Paste and run `supabase/migrations/001_enquiries.sql` then `002_consents_and_newsletter.sql`.
+- [x] **Live `enquiries` table verified (`HTTP 201 Created`):** Form submissions on `/contact` now persist into Supabase.
+- [ ] **Verify `policy_consents` & `newsletter_subscriptions` tables:** Not directly exercised in the diagnostic form test above — confirm `002_consents_and_newsletter.sql` has also been executed in Supabase SQL Editor and test once via footer newsletter + `/policies/cookies` toggle.
 - [ ] **Security check on server-only keys:** Ensure `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, and `ALLOWED_ORIGIN` are set inside **Supabase Dashboard → Edge Functions → Secrets** (never prefixed with `VITE_` or exposed to the frontend).
-- [ ] **Optional Turnstile + Edge Function:** Deploy `supabase/functions/submit-enquiry/index.ts` (currently failing CORS preflight / not deployed) and add a frontend Turnstile widget before switching `VITE_ENABLE_EDGE_ENQUIRY=true`.
-- [ ] **Re-verify live DB inserts:** After running `001` & `002`, submit test rows on `/contact`, `/families`, and footer newsletter and confirm rows appear in Supabase Table Editor.
+- [ ] **Optional Turnstile + Edge Function:** Deploy `supabase/functions/submit-enquiry/index.ts` and render a frontend Turnstile widget before switching `VITE_ENABLE_EDGE_ENQUIRY=true`.
 - [ ] **Cloudflare Pages Env Vars & GitHub sync:** Mirror the client `VITE_*` variables in Cloudflare Pages, push updates via GitHub panel, and clean up old root clutter.
 - [ ] **Human reviews before real public launch:** Formal Pakistani legal review of draft Policies (PECA 2016 / data protection) and native clinical Urdu copy review.
 - [ ] **Phase 2 / Stage 2+:** Auth, profiles, private document vault, granular admin review, 5-stage screening assessments, QR membership IDs.
 
 ## 7. Bugs / Risks
-- **Missing database tables (`PGRST205`):** Supabase connection itself is active (not a `401` key failure), but tables `enquiries`, `policy_consents`, and `newsletter_subscriptions` do not exist yet in the connected Supabase project until `001_enquiries.sql` and `002_consents_and_newsletter.sql` are executed.
-- **Edge Function not deployed & Turnstile UI widget not wired yet:** `submit-enquiry` is not live on Supabase yet (CORS/fetch error on preflight), and the frontend does not yet render a Turnstile widget (safe while `VITE_ENABLE_EDGE_ENQUIRY=false`, required before setting it to `true`).
+- **Diagnostic row in Supabase:** Test submission `HC-E080578E` (`Connectivity Diagnostic` / `diagnostic@homigocare.test`) was inserted into `public.enquiries` during live verification — delete it in Supabase Table Editor when convenient.
+- **Unverified optional tables & Edge Function:** `policy_consents` and `newsletter_subscriptions` were not submitted in this turn's check; `submit-enquiry` Edge Function + frontend Turnstile widget are not wired yet (safe while `VITE_ENABLE_EDGE_ENQUIRY=false`).
 - **Asset note:** 3D house-hands-heart icon is raster PNG/WebP only; official vector SVG from designer is still pending.
 - **Legal / Urdu drafts:** Privacy Policy, Terms of Use, Code of Conduct, and Urdu text are drafts awaiting formal review before launch.
 - **Remote GitHub cleanup:** Reference files are organized inside `docs/reference/` locally; remote repo root still reflects previous push until synced.

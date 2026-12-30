@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <style>
+    @keyframes pulseLine { 0% { stroke-dashoffset: 1000; } 100% { stroke-dashoffset: 0; } }
+    @keyframes cardFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    .pulse { stroke-dasharray: 180 820; animation: pulseLine 3.6s linear infinite; }
+    .c1 { animation: cardFloat 4s ease-in-out 0s infinite; }
+    .c2 { animation: cardFloat 4s ease-in-out 0.4s infinite; }
+    .c3 { animation: cardFloat 4s ease-in-out 0.8s infinite; }
+    .c4 { animation: cardFloat 4s ease-in-out 1.2s infinite; }
+  </style>
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <line x1="165" y1="300" x2="1035" y2="300" stroke="#DCE6E8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="165" y1="300" x2="1035" y2="300" stroke="#27B3BC" stroke-width="6" stroke-linecap="round" class="pulse"/>
+  <g class="c1">
+    <rect x="85" y="210" width="160" height="180" rx="28" fill="#F5F8F9" stroke="#DCE6E8" stroke-width="2"/>
+    <circle cx="165" cy="276" r="22" fill="none" stroke="#065664" stroke-width="6"/>
+    <path d="M127 338 C127 314, 203 314, 203 338" fill="none" stroke="#065664" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="c2">
+    <rect x="375" y="210" width="160" height="180" rx="28" fill="#F5F8F9" stroke="#DCE6E8" stroke-width="2"/>
+    <rect x="422" y="254" width="66" height="86" rx="8" fill="none" stroke="#065664" stroke-width="6"/>
+    <line x1="436" y1="280" x2="474" y2="280" stroke="#27B3BC" stroke-width="5" stroke-linecap="round"/>
+    <line x1="436" y1="298" x2="474" y2="298" stroke="#27B3BC" stroke-width="5" stroke-linecap="round"/>
+    <line x1="436" y1="316" x2="460" y2="316" stroke="#27B3BC" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="c3">
+    <rect x="665" y="210" width="160" height="180" rx="28" fill="#F5F8F9" stroke="#DCE6E8" stroke-width="2"/>
+    <circle cx="745" cy="298" r="40" fill="none" stroke="#065664" stroke-width="6"/>
+    <polyline points="745,274 745,298 763,310" fill="none" stroke="#FF7D43" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="c4">
+    <rect x="955" y="210" width="160" height="180" rx="28" fill="#E6F5F6" stroke="#27B3BC" stroke-width="2.5"/>
+    <path d="M1035 252 L1073 268 V302 C1073 328, 1035 346, 1035 346 C1035 346, 997 328, 997 302 V268 Z" fill="#0D8C93"/>
+    <polyline points="1018,298 1031,312 1054,286" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

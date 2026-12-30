@@ -174,3 +174,115 @@ html.dark .hc-hero-grid {
     linear-gradient(to right, rgba(39, 179, 188, 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(39, 179, 188, 0.07) 1px, transparent 1px);
 }
+
+/* Distinct typography personalities for the 5 new luxury white-first designs */
+.font-editorial {
+  font-family: "Playfair Display", "Georgia", serif;
+}
+
+.font-swiss {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+html[lang="ur"] .font-editorial,
+html[lang="ur"] .font-swiss,
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu);
+  letter-spacing: 0;
+}
+
+/* Smooth GPU-composited decorative motion (strictly honoring prefers-reduced-motion) */
+@keyframes hc-ecg-run {
+  0% { stroke-dasharray: 240 1200; stroke-dashoffset: 1440; opacity: 0.4; }
+  45% { opacity: 1; }
+  100% { stroke-dasharray: 240 1200; stroke-dashoffset: 0; opacity: 0.35; }
+}
+
+@keyframes hc-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hc-orbit-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hc-float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hc-blink-soft {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes hc-dash {
+  to { stroke-dashoffset: -48; }
+}
+
+.hc-ecg-pulse {
+  animation: hc-ecg-run 4.2s ease-in-out infinite;
+}
+
+.hc-orbit-slow {
+  transform-origin: 140px 140px;
+  animation: hc-orbit 34s linear infinite;
+}
+
+.hc-orbit-reverse {
+  transform-origin: 140px 140px;
+  animation: hc-orbit-rev 26s linear infinite;
+}
+
+.hc-float-gentle {
+  animation: hc-float-y 5.5s ease-in-out infinite;
+}
+
+.hc-soft-blink {
+  animation: hc-blink-soft 3.2s ease-in-out infinite;
+}
+
+.hc-dash-flow {
+  animation: hc-dash 4s linear infinite;
+}
+
+/* Swiss architectural canvas */
+.hc-swiss-canvas {
+  background-color: #FAFBFB;
+  background-image: url("/assets/backgrounds/bg-swiss-grid.svg");
+  background-size: 96px 96px;
+}
+
+html.dark .hc-swiss-canvas {
+  background-color: #071417;
+  background-image:
+    linear-gradient(to right, rgba(39, 179, 188, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 179, 188, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle paper feel for Warm Humanist */
+.hc-humanist-canvas {
+  background-color: #FCFBF9;
+  background-image: radial-gradient(rgba(13, 140, 147, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html.dark .hc-humanist-canvas {
+  background-color: #0B191B;
+  background-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-ecg-pulse,
+  .hc-orbit-slow,
+  .hc-orbit-reverse,
+  .hc-float-gentle,
+  .hc-soft-blink,
+  .hc-dash-flow {
+    animation: none !important;
+  }
+}

@@ -8,7 +8,8 @@ import { TextField } from '../components/FormField';
 import { StatusNotice } from '../components/StatusNotice';
 
 export function FamiliesPage() {
-  const { copy, lang } = useApp();
+  const { copy, lang, designMeta } = useApp();
+  const { cardRadius, border, surface, headingFont, btnRadius } = designMeta.styles;
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [consent, setConsent] = useState(false);
@@ -66,12 +67,20 @@ export function FamiliesPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#B7791F] dark:text-[#FEB83C]">
           {copy.families.kicker}
         </p>
-        <h1 className="text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white">
+        <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
           {copy.families.title}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
           {copy.families.subtitle}
         </p>
+        <figure className={`mt-4 overflow-hidden border ${border} ${cardRadius} ${surface}`}>
+          <img
+            src={designMeta.assets.families}
+            alt={lang === 'ur' ? 'خاندانوں کے لیے مستقبل کا منصوبہ' : 'Planned future community healthcare vision for families'}
+            className="h-52 w-full object-cover sm:h-64"
+            loading="eager"
+          />
+        </figure>
       </header>
 
       <StatusNotice tone="warning" className="mt-6">
@@ -81,14 +90,14 @@ export function FamiliesPage() {
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Planned services list */}
         <section className="space-y-5 lg:col-span-5">
-          <h2 className="text-xl font-bold text-[#0A3F4A] dark:text-white">
+          <h2 className={`${headingFont} text-xl font-bold text-[#0A3F4A] dark:text-white`}>
             {copy.families.plannedListTitle}
           </h2>
           <ul className="space-y-3">
             {copy.families.plannedItems.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-2xl border border-[#DCE6E8] bg-white p-4 text-sm leading-relaxed text-[#42555E] dark:border-[#1E3E46] dark:bg-[#0F262C] dark:text-[#C5DCE0]"
+                className={`flex items-start gap-3 border ${border} ${surface} ${cardRadius} p-4 text-sm leading-relaxed text-[#42555E] dark:text-[#C5DCE0]`}
               >
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#B7791F] dark:text-[#FEB83C]" aria-hidden="true" />
                 <span>{item}</span>
@@ -98,13 +107,27 @@ export function FamiliesPage() {
         </section>
 
         {/* Family updates form */}
-        <section className="rounded-3xl border border-[#DCE6E8] bg-white p-6 sm:p-8 lg:col-span-7 dark:border-[#1E3E46] dark:bg-[#0F262C]">
-          <h2 className="text-xl font-bold text-[#0A3F4A] dark:text-white">
+        <section className={`border ${border} ${surface} ${cardRadius} p-6 sm:p-8 lg:col-span-7`}>
+          <h2 className={`${headingFont} text-xl font-bold text-[#0A3F4A] dark:text-white`}>
             {copy.families.formTitle}
           </h2>
 
           {status === 'ok' ? (
             <div className="mt-6 space-y-4">
+              <div className="flex items-center gap-4">
+                <img
+                  src="/assets/states/state-success.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-20 w-20 shrink-0 rounded-2xl object-contain"
+                />
+                <img
+                  src="/assets/animated/anim-success-check.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-12 w-12 shrink-0"
+                />
+              </div>
               <StatusNotice tone="success" title={copy.contact.receivedTitle}>
                 <p>{copy.contact.receivedBody}</p>
                 <p className="mt-2 font-mono text-sm font-semibold tabular-nums">
@@ -118,13 +141,13 @@ export function FamiliesPage() {
                     setStatus('idle');
                     setReference('');
                   }}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#CBD8DC] px-5 text-sm font-semibold text-[#065664] hover:bg-[#E6F5F6] dark:border-[#24464F] dark:text-[#8EE0E5] dark:hover:bg-[#14353D]"
+                  className={`inline-flex min-h-[48px] items-center justify-center border ${border} px-5 text-sm font-semibold text-[#065664] hover:bg-[#E6F5F6] dark:text-[#8EE0E5] dark:hover:bg-[#14353D] ${btnRadius}`}
                 >
                   {copy.contact.sendAnother}
                 </button>
                 <Link
                   to="/"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#065664] px-5 text-sm font-semibold text-white hover:bg-[#0A3F4A] dark:bg-[#0D8C93]"
+                  className={`inline-flex min-h-[48px] items-center justify-center bg-[#065664] px-5 text-sm font-semibold text-white hover:bg-[#0A3F4A] dark:bg-[#0D8C93] ${btnRadius}`}
                 >
                   {copy.contact.receivedBack}
                 </Link>
@@ -133,9 +156,17 @@ export function FamiliesPage() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
               {status === 'setup' ? (
-                <StatusNotice tone="warning" title={copy.contact.setupBannerTitle}>
-                  {copy.contact.setupBannerBody}
-                </StatusNotice>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <img
+                    src="/assets/states/state-pending.webp"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-16 w-16 shrink-0 rounded-xl object-contain"
+                  />
+                  <StatusNotice tone="warning" title={copy.contact.setupBannerTitle} className="flex-1">
+                    {copy.contact.setupBannerBody}
+                  </StatusNotice>
+                </div>
               ) : null}
               {status === 'offline' ? (
                 <StatusNotice tone="offline">{copy.contact.offlineBanner}</StatusNotice>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <style>
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinR { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .outer { transform-origin: 160px 160px; animation: spin 1.5s linear infinite; }
+    .inner { transform-origin: 160px 160px; animation: spinR 2.2s linear infinite; }
+  </style>
+  <rect width="320" height="320" fill="#FFFFFF"/>
+  <g class="outer">
+    <circle cx="160" cy="160" r="102" fill="none" stroke="#E6F5F6" stroke-width="14"/>
+    <path d="M160 58 A102 102 0 0 1 262 160" fill="none" stroke="#065664" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="160" cy="58" r="10" fill="#FF7D43"/>
+  </g>
+  <g class="inner">
+    <path d="M160 232 A72 72 0 0 1 88 160" fill="none" stroke="#27B3BC" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

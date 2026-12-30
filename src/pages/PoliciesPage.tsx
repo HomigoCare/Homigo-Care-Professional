@@ -6,7 +6,8 @@ import { StatusNotice } from '../components/StatusNotice';
 
 export function PoliciesPage() {
   const { slug } = useParams<{ slug?: string }>();
-  const { copy, dir, lang, cookieAnalytics, setCookieAnalytics } = useApp();
+  const { copy, dir, lang, designMeta, cookieAnalytics, setCookieAnalytics } = useApp();
+  const { cardRadius, border, surface, surfaceAlt, headingFont } = designMeta.styles;
   const [savedFeedback, setSavedFeedback] = useState<'none' | 'local' | 'synced'>('none');
 
   const backArrow = dir === 'rtl' ? ArrowRight : ArrowLeft;
@@ -32,11 +33,11 @@ export function PoliciesPage() {
           <span>{copy.policies.backToAll}</span>
         </Link>
 
-        <header className="mt-4 space-y-3 border-b border-[#DCE6E8] pb-6 dark:border-[#1E3E46]">
+        <header className={`mt-4 space-y-3 border-b pb-6 ${border}`}>
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
             {copy.policies.kicker}
           </p>
-          <h1 className="text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white">
+          <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
             {selected.title}
           </h1>
           <p className="text-base leading-relaxed text-[#4E616A] dark:text-[#C5DCE0]">
@@ -48,10 +49,10 @@ export function PoliciesPage() {
           {copy.policies.draftNotice}
         </StatusNotice>
 
-        <article className="mt-8 space-y-8 rounded-3xl border border-[#DCE6E8] bg-white p-6 sm:p-9 dark:border-[#1E3E46] dark:bg-[#0F262C]">
+        <article className={`mt-8 space-y-8 border ${border} ${surface} ${cardRadius} p-6 sm:p-9`}>
           {selected.sections.map((section) => (
             <section key={section.heading} className="space-y-2">
-              <h2 className="text-xl font-bold text-[#0A3F4A] dark:text-white">
+              <h2 className={`${headingFont} text-xl font-bold text-[#0A3F4A] dark:text-white`}>
                 {section.heading}
               </h2>
               <p className="text-[15px] leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
@@ -116,16 +117,34 @@ export function PoliciesPage() {
 
   return (
     <div className="hc-enter mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <header className="space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
-          {copy.policies.kicker}
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white">
-          {copy.policies.title}
-        </h1>
-        <p className="max-w-3xl text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-          {copy.policies.intro}
-        </p>
+      <header className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+        <div className="space-y-4 md:col-span-8">
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/animated/anim-privacy-shield.svg"
+              alt=""
+              aria-hidden="true"
+              className="h-9 w-9 shrink-0"
+            />
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
+              {copy.policies.kicker}
+            </p>
+          </div>
+          <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
+            {copy.policies.title}
+          </h1>
+          <p className="max-w-3xl text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
+            {copy.policies.intro}
+          </p>
+        </div>
+        <div className={`hidden overflow-hidden border ${border} ${surfaceAlt} ${cardRadius} p-3 md:col-span-4 md:block`}>
+          <img
+            src="/assets/workflow/private-vault.webp"
+            alt={lang === 'ur' ? 'رازداری اور محفوظ ڈیٹا کا خاکہ' : 'Data privacy and secure vault illustration'}
+            className="aspect-[16/10] w-full rounded-lg object-cover"
+            loading="lazy"
+          />
+        </div>
       </header>
 
       <StatusNotice tone="warning" className="mt-6">
@@ -137,7 +156,7 @@ export function PoliciesPage() {
           <Link
             key={item.slug}
             to={`/policies/${item.slug}`}
-            className="group flex flex-col justify-between rounded-2xl border border-[#DCE6E8] bg-white p-6 transition-colors hover:border-[#0D8C93] dark:border-[#1E3E46] dark:bg-[#0F262C] dark:hover:border-[#27B3BC]"
+            className={`group flex flex-col justify-between border ${border} ${surface} ${cardRadius} p-6 transition-colors hover:border-[#0D8C93] dark:hover:border-[#27B3BC]`}
           >
             <div>
               <FileText className="h-5 w-5 text-[#065664] dark:text-[#5CD3DA]" aria-hidden="true" />

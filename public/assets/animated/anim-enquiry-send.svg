@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <style>
+    @keyframes fly {
+      0% { transform: translate(110px, 410px) rotate(-28deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(470px, 165px) rotate(-28deg); opacity: 0; }
+    }
+    .plane { animation: fly 2.2s ease-in-out infinite; }
+  </style>
+  <rect width="600" height="600" fill="#FFFFFF"/>
+  <path d="M110 420 Q290 220 480 165" fill="none" stroke="#27B3BC" stroke-width="5" stroke-dasharray="10 14" stroke-linecap="round"/>
+  <g class="plane">
+    <polygon points="0,-34 90,0 0,34 18,0" fill="#065664"/>
+    <polygon points="18,0 90,0 0,34" fill="#27B3BC"/>
+  </g>
+</svg>

@@ -11,9 +11,11 @@ import {
 } from '../lib/validation';
 import { SelectField, TextareaField, TextField } from '../components/FormField';
 import { StatusNotice } from '../components/StatusNotice';
+import { GuideCharacter } from '../components/AnimatedSvgs';
 
 export function ContactPage() {
-  const { copy, lang } = useApp();
+  const { copy, lang, designMeta } = useApp();
+  const { cardRadius, border, surface, surfaceAlt, headingFont, btnRadius } = designMeta.styles;
   const [searchParams] = useSearchParams();
 
   // FAQ state
@@ -108,16 +110,30 @@ export function ContactPage() {
 
   return (
     <div className="hc-enter mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <header className="max-w-3xl space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
-          {copy.contact.kicker}
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white">
-          {copy.contact.title}
-        </h1>
-        <p className="text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-          {copy.contact.intro}
-        </p>
+      <header className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="max-w-3xl space-y-4 lg:col-span-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
+            {copy.contact.kicker}
+          </p>
+          <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
+            {copy.contact.title}
+          </h1>
+          <p className="text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
+            {copy.contact.intro}
+          </p>
+        </div>
+        <div className={`hidden items-end gap-3 overflow-hidden border ${border} ${surfaceAlt} ${cardRadius} px-4 pt-3 lg:col-span-4 lg:flex`}>
+          <GuideCharacter
+            variant="doctor-review"
+            alt={lang === 'ur' ? 'جائزہ ٹیم کی مثالی اینیمیٹڈ تصویر' : 'Animated review team guide illustration'}
+            className="h-32 w-auto shrink-0"
+          />
+          <p className="self-center pb-3 text-xs leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
+            {lang === 'ur'
+              ? 'آپ کا پیغام محفوظ چینل کے ذریعے انسانی ٹیم تک پہنچتا ہے۔'
+              : 'Every enquiry is queued for human review with a tracking reference.'}
+          </p>
+        </div>
       </header>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -141,7 +157,7 @@ export function ContactPage() {
               value={faqQuery}
               onChange={(e) => setFaqQuery(e.target.value)}
               placeholder={copy.contact.faqSearchPlaceholder}
-              className="block min-h-[48px] w-full rounded-xl border border-[#CBD8DC] bg-white pe-10 ps-10 text-sm text-[#1F2D33] placeholder:text-[#71828A] focus:border-[#065664] focus:outline-none dark:border-[#24464F] dark:bg-[#0B1F24] dark:text-[#EDF5F6] dark:placeholder:text-[#7C9AA1] dark:focus:border-[#27B3BC]"
+              className="block min-h-[48px] w-full rounded-xl border border-[#CBD8DC] bg-white pe-10 ps-10 text-sm text-[#1F2D33] placeholder:text-[#71828A] focus:border-[#065664] focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden dark:border-[#24464F] dark:bg-[#0B1F24] dark:text-[#EDF5F6] dark:placeholder:text-[#7C9AA1] dark:focus:border-[#27B3BC]"
             />
             {faqQuery ? (
               <button
@@ -156,18 +172,24 @@ export function ContactPage() {
           </div>
 
           {filteredFaqs.length === 0 ? (
-            <div className="rounded-2xl border border-[#DCE6E8] bg-white p-6 text-center dark:border-[#1E3E46] dark:bg-[#0F262C]">
+            <div className={`border ${border} ${surface} ${cardRadius} p-6 text-center`}>
+              <img
+                src="/assets/states/state-empty-search.webp"
+                alt=""
+                aria-hidden="true"
+                className="mx-auto mb-3 h-28 w-28 object-contain"
+              />
               <p className="text-sm text-[#52656E] dark:text-[#B5CCD1]">{copy.contact.faqEmpty}</p>
               <button
                 type="button"
                 onClick={() => setFaqQuery('')}
-                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#CBD8DC] px-4 text-sm font-semibold text-[#065664] hover:bg-[#E6F5F6] dark:border-[#24464F] dark:text-[#8EE0E5] dark:hover:bg-[#14353D]"
+                className={`mt-4 inline-flex min-h-[44px] items-center justify-center border ${border} px-4 text-sm font-semibold text-[#065664] hover:bg-[#E6F5F6] dark:text-[#8EE0E5] dark:hover:bg-[#14353D] ${btnRadius}`}
               >
                 {copy.contact.faqClear}
               </button>
             </div>
           ) : (
-            <div className="divide-y divide-[#DCE6E8] overflow-hidden rounded-2xl border border-[#DCE6E8] bg-white dark:divide-[#1E3E46] dark:border-[#1E3E46] dark:bg-[#0F262C]">
+            <div className={`divide-y divide-[#DCE6E8] overflow-hidden border ${border} ${surface} ${cardRadius} dark:divide-[#1E3E46]`}>
               {filteredFaqs.map((item) => {
                 const isOpen = openFaqId === item.id;
                 return (
@@ -206,16 +228,16 @@ export function ContactPage() {
         </section>
 
         {/* Enquiry Form */}
-        <section className="rounded-3xl border border-[#DCE6E8] bg-white p-6 sm:p-8 lg:col-span-6 dark:border-[#1E3E46] dark:bg-[#0F262C]">
+        <section className={`border ${border} ${surface} ${cardRadius} p-6 sm:p-8 lg:col-span-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-2xl font-bold text-[#0A3F4A] dark:text-white">
+            <h2 className={`${headingFont} text-2xl font-bold text-[#0A3F4A] dark:text-white`}>
               {copy.contact.formTitle}
             </h2>
             {!isConfidential ? (
               <button
                 type="button"
                 onClick={() => setKind('confidential')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E6CFA0] bg-[#FFF8EB] px-3 text-xs font-semibold text-[#5C3D0E] transition-colors hover:bg-[#FDEFC9] dark:border-[#5E471C] dark:bg-[#291F0D] dark:text-[#FBE5B8]"
+                className={`inline-flex min-h-[40px] items-center gap-1.5 border border-[#E6CFA0] bg-[#FFF8EB] px-3 text-xs font-semibold text-[#5C3D0E] transition-colors hover:bg-[#FDEFC9] dark:border-[#5E471C] dark:bg-[#291F0D] dark:text-[#FBE5B8] ${btnRadius}`}
               >
                 <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{copy.contact.confidentialBtn}</span>
@@ -223,12 +245,36 @@ export function ContactPage() {
             ) : null}
           </div>
 
-          <StatusNotice tone={isConfidential ? 'warning' : 'info'} className="mt-5">
-            {copy.contact.confidentialNotice}
-          </StatusNotice>
+          <div className="mt-5 flex items-center gap-3">
+            {isConfidential ? (
+              <img
+                src="/assets/states/state-confidential.webp"
+                alt=""
+                aria-hidden="true"
+                className="h-14 w-14 shrink-0 rounded-xl object-contain"
+              />
+            ) : null}
+            <StatusNotice tone={isConfidential ? 'warning' : 'info'} className="flex-1">
+              {copy.contact.confidentialNotice}
+            </StatusNotice>
+          </div>
 
           {status === 'ok' ? (
             <div className="mt-6 space-y-5">
+              <div className="flex items-center gap-4">
+                <img
+                  src="/assets/states/state-success.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-20 w-20 shrink-0 rounded-2xl object-contain"
+                />
+                <img
+                  src="/assets/animated/anim-success-check.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-12 w-12 shrink-0"
+                />
+              </div>
               <StatusNotice tone="success" title={copy.contact.receivedTitle}>
                 <p>{copy.contact.receivedBody}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -275,9 +321,17 @@ export function ContactPage() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
               {status === 'setup' ? (
-                <StatusNotice tone="warning" title={copy.contact.setupBannerTitle}>
-                  {copy.contact.setupBannerBody}
-                </StatusNotice>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <img
+                    src="/assets/states/state-pending.webp"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-16 w-16 shrink-0 rounded-xl object-contain"
+                  />
+                  <StatusNotice tone="warning" title={copy.contact.setupBannerTitle} className="flex-1">
+                    {copy.contact.setupBannerBody}
+                  </StatusNotice>
+                </div>
               ) : null}
               {status === 'offline' ? (
                 <StatusNotice tone="offline">{copy.contact.offlineBanner}</StatusNotice>
