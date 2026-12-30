@@ -18,6 +18,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { PORTAL_COPY } from '../content/portalCopy';
+import { BrandMark } from './BrandMark';
 
 interface PortalShellProps {
   mode: 'member' | 'admin';
@@ -62,20 +63,25 @@ export function PortalShell({ mode, children }: PortalShellProps) {
         <aside className="hidden lg:col-span-3 lg:block">
           <div className="sticky top-[92px] rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-4">
             {/* Workspace Identity */}
-            <div className="mb-4 border-b border-[var(--hc-line)] pb-4">
-              <p className="font-mono text-[11px] font-medium text-[var(--hc-accent)]">
-                {mode === 'admin' ? t.shell.adminTitle : t.shell.memberTitle}
-              </p>
-              <p className="mt-1 truncate text-sm font-semibold text-[var(--hc-ink)]">
-                {user ? user.email : t.shell.guestBadge}
-              </p>
-              <p className="mt-1 text-xs text-[var(--hc-ink-muted)]">
-                {user
-                  ? roles.join(' · ')
-                  : lang === 'ur'
-                    ? 'گیسٹ پری ویو · سنک کے لیے سائن ان کریں'
-                    : 'Guest preview · sign in to sync'}
-              </p>
+            <div className="mb-4 flex items-center gap-3 border-b border-[var(--hc-line)] pb-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--hc-line)] bg-white p-1.5">
+                <BrandMark variant="icon" compact />
+              </div>
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] font-medium text-[var(--hc-accent)]">
+                  {mode === 'admin' ? t.shell.adminTitle : t.shell.memberTitle}
+                </p>
+                <p className="mt-0.5 truncate text-sm font-semibold text-[var(--hc-ink)]">
+                  {user ? user.email : t.shell.guestBadge}
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--hc-ink-muted)]">
+                  {user
+                    ? roles.join(' · ')
+                    : lang === 'ur'
+                      ? 'گیسٹ پری ویو · سنک کے لیے سائن ان کریں'
+                      : 'Guest preview · sign in to sync'}
+                </p>
+              </div>
             </div>
 
             {/* Mode Switcher */}
@@ -175,13 +181,18 @@ export function PortalShell({ mode, children }: PortalShellProps) {
         {/* Mobile Segmented Header & Horizontal Nav */}
         <div className="space-y-3 lg:hidden">
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] px-4 py-3">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] font-medium text-[var(--hc-accent)]">
-                {mode === 'admin' ? t.shell.adminTitle : t.shell.memberTitle}
-              </p>
-              <p className="truncate text-sm font-semibold text-[var(--hc-ink)]">
-                {user ? user.email : t.shell.guestBadge}
-              </p>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--hc-line)] bg-white p-1">
+                <BrandMark variant="icon" compact className="h-6 w-6" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] font-medium text-[var(--hc-accent)]">
+                  {mode === 'admin' ? t.shell.adminTitle : t.shell.memberTitle}
+                </p>
+                <p className="truncate text-sm font-semibold text-[var(--hc-ink)]">
+                  {user ? user.email : t.shell.guestBadge}
+                </p>
+              </div>
             </div>
             {user ? (
               <button

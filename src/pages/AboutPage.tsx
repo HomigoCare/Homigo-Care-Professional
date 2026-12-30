@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { StatusNotice } from '../components/StatusNotice';
 import { NextStepBar, PageContextHeader } from '../components/PageContext';
 import { GovernanceSvg, TwinCitiesMapSvg } from '../components/SvgArtwork';
+import { BrandMark } from '../components/BrandMark';
 
 export function AboutPage() {
   const { copy, lang } = useApp();
@@ -21,6 +22,9 @@ export function AboutPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-6 lg:col-span-7 sm:p-8">
+          <div className="border-b border-[var(--hc-line)] pb-4">
+            <BrandMark compact />
+          </div>
           <div className="space-y-2">
             <p className="font-mono text-[11px] font-medium text-[var(--hc-accent)]">{copy.about.problemTitle}</p>
             <p className="text-base leading-relaxed text-[var(--hc-ink)]">{copy.about.problemBody}</p>

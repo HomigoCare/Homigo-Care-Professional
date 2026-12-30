@@ -40,17 +40,18 @@ export function HeroBlueprintSvg({ className = '' }: SvgProps) {
       <path d="M130 308 C188 308 200 244 232 226" stroke="var(--hc-schematic)" strokeWidth="1.8" strokeDasharray="6 5" className="hc-svg-dash" />
       <path d="M430 308 C372 308 360 244 328 226" stroke="var(--hc-brass)" strokeWidth="1.8" strokeDasharray="6 5" className="hc-svg-dash" />
 
-      {/* Central Precision Shield / Care Monogram */}
+      {/* Central Official HOMIGO CARE Logo Emblem */}
       <g className="hc-svg-float">
-        <circle cx="280" cy="212" r="56" fill="var(--hc-accent-soft)" className="hc-svg-ring" />
-        <rect x="234" y="166" width="92" height="92" rx="22" fill="var(--hc-accent)" />
-        <path
-          d="M256 208L280 186L304 208V232C304 235.3 301.3 238 298 238H262C258.7 238 256 235.3 256 232V208Z"
-          stroke="var(--hc-accent-ink)"
-          strokeWidth="3.5"
-          strokeLinejoin="round"
+        <circle cx="280" cy="212" r="58" fill="var(--hc-accent-soft)" className="hc-svg-ring" />
+        <rect x="230" y="162" width="100" height="100" rx="24" fill="#FFFFFF" stroke="var(--hc-accent)" strokeWidth="2" />
+        <image
+          href="/brand/img/icon-256.webp"
+          x="240"
+          y="172"
+          width="80"
+          height="80"
+          preserveAspectRatio="xMidYMid meet"
         />
-        <path d="M280 206V226M270 216H290" stroke="var(--hc-accent-ink)" strokeWidth="3.5" strokeLinecap="round" />
       </g>
 
       {/* Node 1: Identity */}

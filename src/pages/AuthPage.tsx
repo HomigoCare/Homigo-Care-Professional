@@ -10,6 +10,7 @@ import { StatusNotice } from '../components/StatusNotice';
 import { SelectField, TextField } from '../components/FormField';
 import { NextStepBar, PageContextHeader } from '../components/PageContext';
 import { AuthSchematicSvg } from '../components/SvgArtwork';
+import { BrandMark } from '../components/BrandMark';
 
 type AuthMode = 'signin' | 'signup' | 'verify' | 'recover';
 
@@ -145,6 +146,10 @@ export function AuthPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         {/* Left: SVG sequence + honest status */}
         <div className="space-y-5 lg:col-span-5">
+          <div className="flex flex-col items-center rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-6 text-center">
+            <BrandMark variant="stacked" compact />
+          </div>
+
           <div className="rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-5">
             <p className="mb-3 font-mono text-[11px] font-medium text-[var(--hc-accent)]">
               {lang === 'ur' ? 'لاگ ان کے 3 آسان مراحل' : 'How account access works'}

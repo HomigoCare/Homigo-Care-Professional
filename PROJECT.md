@@ -32,7 +32,7 @@
 | `--hc-brass` / `--hc-ok` / `--hc-err` | Status semantics paired with icon + text | Honest setup/connected/error feedback |
 | Fonts | `Bricolage Grotesque` (display), `DM Sans` (body), `IBM Plex Mono` (IDs/steps), `Noto Nastaliq Urdu` (RTL) | Bilingual EN (LTR) / UR (RTL) |
 | Custom Settings | Accent palette, Light/Dark, EN/UR, Density (`Comfortable`/`Compact`), Motion (`Smooth`/`Reduced`) | Live controls on `/settings` & `/portal/settings` |
-| Imagery | **100% bespoke inline SVG artwork** (`src/components/SvgArtwork.tsx`, `BrandMark.tsx`) — **0 `<img>` raster photos in `src/`** | Crisp at every DPR, instant theme adaptation |
+| Imagery | **Official HOMIGO CARE logos** (`BrandMark.tsx` → `/brand/img/logo-horizontal*.webp`, `logo-stacked*.webp`, `icon-256.webp`, official favicons & OG card) + custom inline SVG schematics (`SvgArtwork.tsx`) — no other raster photos | Crisp at every DPR, instant Light/Dark switch |
 
 ## 4. Key Conflicts Found During Full Audit
 1. **Stack conflict:** Older Blueprints & V3 propose Firebase (+ Next.js in legacy plan); **Handoff Guide overrides -> Supabase + Vite + React + Cloudflare Pages**.
