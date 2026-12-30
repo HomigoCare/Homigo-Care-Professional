@@ -80,19 +80,41 @@
   - **Verification (Playwright CLI + unit tests):** `default` + all 5 new designs (`editorial`, `swiss`, `humanist`, `executive`, `glass`), `/join?track=student`, `/contact` empty FAQ, Urdu RTL Dark Mode, Mobile `390x844` — `0` broken images, `0` horizontal overflow, `0` console errors/warnings; unit tests **10/10 passed**.
   - **Live Supabase Check:** `POST` to `public.enquiries` succeeded live with **HTTP `201 Created`** and returned tracking reference `HC-E080578E` (delete this diagnostic row from Supabase Table Editor when convenient).
 
+- [x] **Phase 2 & Phase 3 (Accounts, Profiles, Private Document Vault, Verification Queue, Roles, Audit Log, Feature Flags):**
+  - **SQL Migrations (ready for Supabase SQL Editor):**
+    - `/supabase/migrations/004_phase2_auth_profiles_roles.sql` — `role_assignments`, `has_role()`, `is_staff()` (duplicate invalid `revoke` signature fixed), `profiles` (column-locking `BEFORE UPDATE` trigger + `on_auth_user_created` auto-provisioning), `applications` (status transition lock trigger), `profile_consents`, `data_requests`, immutable append-only `audit_events`. Deny-by-default RLS.
+    - `/supabase/migrations/005_phase3_documents_verification.sql` — `documents`, `document_versions`, `verifications` (4 separate claims: `identity`, `education`, `registration`, `experience`), `notifications`, `module_flags` (seeded safe defaults, future modules locked `false`), plus commented owner-folder `storage.objects` policies for private buckets `private-documents` & `private-videos`.
+  - **Supabase Edge Functions (ready to deploy):**
+    - `submit-application`, `get-document-link` (short-lived 300s signed URL + audit log), `set-verification` (blocks self-review + syncs read-only profile flag + logs audit/notification), `grant-role` (enforces `super_admin` escalation rules + mandatory audit reason).
+  - **Connector Setup Guide:** `/docs/CONNECTOR_GUIDE_PHASE_2_3.md` covering SQL `002`/`004`/`005`, Auth/OTP email templates & redirects, private Storage buckets, Edge Function secrets & CLI deploy, founder `super_admin` bootstrap SQL, 7-step re-test checklist, and pre-real-CNIC checklist.
+  - **Pure Logic & Unit Tests:** `/src/lib/portalLogic.ts` & `/src/lib/portalLogic.test.ts` (password strength, 6-digit OTP, CNIC format, age eligibility, Islamabad/Rawalpindi zones, council hints, dynamic completion %, strict file validation blocking double extensions/traversal/SVG/executables, SHA-256 helper, separation-of-duties review guard) — **10/10 passed** (**20/20 total** across Phase 1 + Phase 2/3).
+  - **Frontend Modules (EN LTR & UR RTL, Dual Mobile/Desktop):**
+    - `/src/lib/portalService.ts`, `/src/context/AuthContext.tsx`, `/src/content/portalCopy.ts`, `/src/components/PortalShell.tsx`.
+    - `/src/pages/AuthPage.tsx` (`/auth`: Sign in, Create account, 6-digit OTP verify, Password recovery).
+    - `/src/pages/MemberPortalPage.tsx` (`/portal/*`: Dashboard, Profile & Steps w/ local draft autosave, Document Vault w/ strict validation & Web Crypto SHA-256, Review Status, Notifications, Privacy & Data w/ JSON export & data request form, Settings).
+    - `/src/pages/AdminConsolePage.tsx` (`/admin/*`: strict RBAC gate — zero mock admin bypass, Review Queue + separate-claim reviewer, Role Manager, Immutable Audit Log, Module Feature Flags).
+    - Wired routes in `/src/App.tsx`, `<AuthProvider>` in `/src/main.tsx`, and `Sign in` / `Portal` / `Admin` links in `/src/components/Layout.tsx`.
+  - **Live Verification & Fixes (Playwright CLI + Security Grep + Build/Lint):**
+    - Fixed real bug caught in Round 1 live test: `probePhaseTables()` used `HEAD` count which returned empty body on HTTP `404` and falsely reported `"Live"`; replaced with `select('id').limit(1)` checking HTTP status & error code (`404`/`0`/network -> `false`, `200`/`42501` -> `true`). Re-verified live in Round 2: `/auth`, `/portal`, and `/admin` now honestly display `"Setup"` / `"Run SQL 004/005 to enable sync"`.
+    - Polished desktop footer bottom padding (`lg:pb-12` -> `lg:pb-20`) so footer `Subscribe` button and copyright bar cleanly clear the floating `Design 1 · 6 Styles` button.
+    - Verified local draft autosave survives reload, `shell.php.pdf` blocked, `BSN_Transcript_2026.pdf` SHA-256 rendered, `/admin` locked unauthenticated, mobile `390x844` `0` overflow, desktop `0` overflow, security grep (`0` unsafe HTML/eval/service_role/secret matches).
+
 ## 6. Pending (Action Required / Next Phases)
 - [x] **AI Studio Secrets connected (`VITE_*` verified live in Vite dev server):** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_TURNSTILE_SITE_KEY` are set and active; `VITE_ENABLE_EDGE_ENQUIRY` is currently `false` (direct insert-only RLS mode).
 - [x] **Live `enquiries` table verified (`HTTP 201 Created`):** Form submissions on `/contact` now persist into Supabase.
-- [ ] **Verify `policy_consents` & `newsletter_subscriptions` tables:** Not directly exercised in the diagnostic form test above — confirm `002_consents_and_newsletter.sql` has also been executed in Supabase SQL Editor and test once via footer newsletter + `/policies/cookies` toggle.
-- [ ] **Security check on server-only keys:** Ensure `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, and `ALLOWED_ORIGIN` are set inside **Supabase Dashboard → Edge Functions → Secrets** (never prefixed with `VITE_` or exposed to the frontend).
-- [ ] **Optional Turnstile + Edge Function:** Deploy `supabase/functions/submit-enquiry/index.ts` and render a frontend Turnstile widget before switching `VITE_ENABLE_EDGE_ENQUIRY=true`.
+- [ ] **Run SQL migrations `002`, `004`, and `005` in Supabase SQL Editor** (follow `/docs/CONNECTOR_GUIDE_PHASE_2_3.md`). Live probe confirmed `profiles` and `documents` currently return HTTP `404`.
+- [ ] **Configure Supabase Auth & OTP templates + private Storage buckets** (`private-documents`, `private-videos` — keep **private**, never public).
+- [ ] **Deploy Edge Functions & server-only secrets:** Deploy `submit-enquiry` (optional Turnstile), `submit-application`, `get-document-link`, `set-verification`, and `grant-role`; set `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, and `ALLOWED_ORIGIN` inside **Supabase Dashboard → Edge Functions → Secrets** (never `VITE_*`).
+- [ ] **Bootstrap founder `super_admin` role & re-test end-to-end** using the 7-step checklist in `/docs/CONNECTOR_GUIDE_PHASE_2_3.md`.
+- [ ] **Delete diagnostic row `HC-E080578E`** from `public.enquiries` in Supabase Table Editor when convenient.
 - [ ] **Cloudflare Pages Env Vars & GitHub sync:** Mirror the client `VITE_*` variables in Cloudflare Pages, push updates via GitHub panel, and clean up old root clutter.
-- [ ] **Human reviews before real public launch:** Formal Pakistani legal review of draft Policies (PECA 2016 / data protection) and native clinical Urdu copy review.
-- [ ] **Phase 2 / Stage 2+:** Auth, profiles, private document vault, granular admin review, 5-stage screening assessments, QR membership IDs.
+- [ ] **Human reviews before real public launch / real CNIC uploads:** Formal Pakistani legal review of draft Policies (PECA 2016 / data protection), native clinical Urdu copy review, and pre-real-CNIC checklist in Connector Guide.
+- [ ] **Phase 4+:** 5-stage screening assessments, practical/video review pipeline, QR membership IDs, approved public directory gate.
 
 ## 7. Bugs / Risks
+- **Phase 2/3 tables not yet created in Supabase:** `profiles` and `documents` return HTTP `404` during live probe (expected until migrations `004` & `005` are executed). UI honestly stays in Setup / Local Draft mode; server sync, OTP, private uploads, and staff review remain paused until connected.
 - **Diagnostic row in Supabase:** Test submission `HC-E080578E` (`Connectivity Diagnostic` / `diagnostic@homigocare.test`) was inserted into `public.enquiries` during live verification — delete it in Supabase Table Editor when convenient.
-- **Unverified optional tables & Edge Function:** `policy_consents` and `newsletter_subscriptions` were not submitted in this turn's check; `submit-enquiry` Edge Function + frontend Turnstile widget are not wired yet (safe while `VITE_ENABLE_EDGE_ENQUIRY=false`).
+- **Unverified optional tables & Edge Functions:** `policy_consents`, `newsletter_subscriptions`, and all 5 Edge Functions have not been executed live yet (pending user connector setup).
 - **Asset note:** 3D house-hands-heart icon is raster PNG/WebP only; official vector SVG from designer is still pending.
 - **Legal / Urdu drafts:** Privacy Policy, Terms of Use, Code of Conduct, and Urdu text are drafts awaiting formal review before launch.
 - **Remote GitHub cleanup:** Reference files are organized inside `docs/reference/` locally; remote repo root still reflects previous push until synced.

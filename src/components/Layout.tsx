@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
+import { PORTAL_COPY } from '../content/portalCopy';
 import { subscribeNewsletter } from '../lib/enquiries';
 import { BrandMark } from './BrandMark';
 import { DesignSwitcher } from './DesignSwitcher';
@@ -20,6 +22,8 @@ import { StatusNotice } from './StatusNotice';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { copy, lang, theme, designMeta, toggleLang, toggleTheme, isOnline } = useApp();
+  const { user } = useAuth();
+  const pt = PORTAL_COPY[lang];
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
@@ -149,6 +153,12 @@ export function Layout({ children }: { children: ReactNode }) {
               )}
             </button>
             <Link
+              to={user ? '/portal' : '/auth'}
+              className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-2.5 text-sm font-medium text-[#065664] transition-colors hover:bg-[#E6F5F6] dark:text-[#5CD3DA] dark:hover:bg-[#133239]"
+            >
+              {user ? pt.navPortal : pt.navSignIn}
+            </Link>
+            <Link
               to="/join"
               className={`ms-1 inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap bg-[#FF7D43] px-4 text-sm font-semibold text-[#1F2D33] transition-colors hover:bg-[#F26B30] ${designMeta.styles.btnRadius}`}
             >
@@ -207,6 +217,8 @@ export function Layout({ children }: { children: ReactNode }) {
                 { to: '/families', label: copy.nav.families },
                 { to: '/contact', label: copy.nav.contact },
                 { to: '/policies', label: copy.nav.policies },
+                { to: '/portal', label: pt.navPortal },
+                { to: '/admin', label: pt.navAdmin },
               ].map((item) => (
                 <NavLink
                   key={item.to}
@@ -271,7 +283,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </main>
 
       {/* Footer: Design-synced Calm Dark Teal */}
-      <footer className={`mt-20 pb-[84px] text-[#E6F2F4] transition-colors duration-300 lg:pb-12 ${designMeta.styles.footerBg}`}>
+      <footer className={`mt-20 pb-[84px] text-[#E6F2F4] transition-colors duration-300 lg:pb-20 ${designMeta.styles.footerBg}`}>
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand + notices */}
@@ -299,6 +311,8 @@ export function Layout({ children }: { children: ReactNode }) {
                   { to: '/team', label: copy.nav.team },
                   { to: '/families', label: copy.nav.families },
                   { to: '/contact', label: copy.nav.contact },
+                  { to: '/portal', label: pt.navPortal },
+                  { to: '/admin', label: pt.navAdmin },
                 ].map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className="inline-flex min-h-[32px] items-center text-[#DFEEF0] transition-colors hover:text-white hover:underline">
