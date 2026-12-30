@@ -66,17 +66,22 @@
   - Dependency audit (`bun audit`): **0 vulnerabilities** (272 packages).
   - Browser verification (Playwright CLI, 2 rounds): Desktop `1440x900` (Light, Dark, Urdu RTL, Contact), Mobile `390x844` (EN & UR) & `360px` — `0` horizontal overflow, `0` console errors/warnings, all brand images loaded.
   - Fixed Urdu `Noto Nastaliq Urdu` heading line-height collision caught in Round 1 screenshot review, localized micro-labels (`Copy`/`Copied`/`Read`), and added `5 pathways` / `5 کیٹیگریز` label in hero card.
+- [x] **AI Asset Prompt Pack (`AI-Assets/assets01.md`):** Created **120** complete production-grade prompts (`HC-A001`–`HC-A120`) covering realistic Pakistani doctor/nurse/allied/student cutouts (transparent PNG), animated character turnarounds & loops (WebM alpha), dedicated 4-image kits for **5 new professional white-first design systems**, workflow/trust visuals, future ecosystem concepts, textures, states, 3D icons, and OG share bases — complete with global generation rules, universal negative prompt, and exact return ZIP folder map.
 
 ## 6. Pending (Action Required / Next Phases)
-- [ ] **Connect real Supabase project:** Create Supabase project, run `001_enquiries.sql` and `002_consents_and_newsletter.sql`, copy URL + anon key into `.env.local` (and Cloudflare Pages Env Vars). See `docs/CONNECTIONS_GUIDE.md`.
-- [ ] **Optional Turnstile + Edge Function:** Add `TURNSTILE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ALLOWED_ORIGIN` in Supabase Edge Function secrets, deploy `submit-enquiry`, and set `VITE_ENABLE_EDGE_ENQUIRY=true`.
-- [ ] **Verify live DB inserts:** After keys are added, submit real test rows on `/contact`, `/families`, and footer newsletter and confirm they appear in Supabase Table Editor.
-- [ ] **GitHub sync & cleanup:** Push changes via the GitHub panel and remove old root clutter once synced.
+- [x] **AI Studio Secrets connected (`VITE_*` verified live in Vite dev server):** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_TURNSTILE_SITE_KEY` are set and active; `VITE_ENABLE_EDGE_ENQUIRY` is currently `false` (direct insert-only RLS mode).
+- [ ] **5 New Professional White-First Design Switcher (waiting for user go-ahead / ZIP):** Implement live Design 1–5 selector (Clinical White Editorial, Modern Swiss Care, Warm Humanist Health, Executive Institutional, Dynamic Glass & Motion) that transforms layout, typography, colors, motion, and mapped assets globally.
+- [ ] **Run SQL migrations in Supabase Dashboard → SQL Editor (REQUIRED NOW):** Live check returned `404 PGRST205` (`Could not find the table 'public.enquiries' in the schema cache`) for `enquiries`, `policy_consents`, and `newsletter_subscriptions`. Paste and run `supabase/migrations/001_enquiries.sql` then `002_consents_and_newsletter.sql`.
+- [ ] **Security check on server-only keys:** Ensure `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, and `ALLOWED_ORIGIN` are set inside **Supabase Dashboard → Edge Functions → Secrets** (never prefixed with `VITE_` or exposed to the frontend).
+- [ ] **Optional Turnstile + Edge Function:** Deploy `supabase/functions/submit-enquiry/index.ts` (currently failing CORS preflight / not deployed) and add a frontend Turnstile widget before switching `VITE_ENABLE_EDGE_ENQUIRY=true`.
+- [ ] **Re-verify live DB inserts:** After running `001` & `002`, submit test rows on `/contact`, `/families`, and footer newsletter and confirm rows appear in Supabase Table Editor.
+- [ ] **Cloudflare Pages Env Vars & GitHub sync:** Mirror the client `VITE_*` variables in Cloudflare Pages, push updates via GitHub panel, and clean up old root clutter.
 - [ ] **Human reviews before real public launch:** Formal Pakistani legal review of draft Policies (PECA 2016 / data protection) and native clinical Urdu copy review.
 - [ ] **Phase 2 / Stage 2+:** Auth, profiles, private document vault, granular admin review, 5-stage screening assessments, QR membership IDs.
 
 ## 7. Bugs / Risks
-- **Live DB not connected in this workspace:** `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are intentionally blank until supplied by the founder; forms honestly display `"Database connection pending"` instead of faking success.
+- **Missing database tables (`PGRST205`):** Supabase connection itself is active (not a `401` key failure), but tables `enquiries`, `policy_consents`, and `newsletter_subscriptions` do not exist yet in the connected Supabase project until `001_enquiries.sql` and `002_consents_and_newsletter.sql` are executed.
+- **Edge Function not deployed & Turnstile UI widget not wired yet:** `submit-enquiry` is not live on Supabase yet (CORS/fetch error on preflight), and the frontend does not yet render a Turnstile widget (safe while `VITE_ENABLE_EDGE_ENQUIRY=false`, required before setting it to `true`).
 - **Asset note:** 3D house-hands-heart icon is raster PNG/WebP only; official vector SVG from designer is still pending.
 - **Legal / Urdu drafts:** Privacy Policy, Terms of Use, Code of Conduct, and Urdu text are drafts awaiting formal review before launch.
 - **Remote GitHub cleanup:** Reference files are organized inside `docs/reference/` locally; remote repo root still reflects previous push until synced.
