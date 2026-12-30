@@ -2,73 +2,152 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Brand Palette (Handoff Guide & V3) */
-  --color-hc-deep: #065664;
-  --color-hc-dark: #0A3F4A;
-  --color-hc-teal: #0D8C93;
-  --color-hc-turq: #27B3BC;
-  --color-hc-orange: #FF7D43;
-  --color-hc-orange-hover: #F26B30;
-  --color-hc-gold: #FEB83C;
-  --color-hc-soft: #E6F5F6;
-  --color-hc-mist: #F5F8F9;
-  --color-hc-ink: #1F2D33;
-  --color-hc-gray: #5B6B73;
-  --color-hc-line: #DCE6E8;
-  --color-hc-ok: #2E9E5B;
-  --color-hc-warn: #B7791F;
-  --color-hc-err: #C62828;
-
-  /* Dark Mode Surfaces */
-  --color-hc-night: #08181C;
-  --color-hc-night-card: #0F262C;
-  --color-hc-night-line: #1E3E46;
-  --color-hc-night-ink: #EDF5F6;
-  --color-hc-night-muted: #A6C0C5;
-
-  /* Typography */
-  --font-display: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Tahoma", sans-serif;
+
+  --color-canvas: var(--hc-canvas);
+  --color-surface: var(--hc-surface);
+  --color-surface-subtle: var(--hc-surface-subtle);
+  --color-ink: var(--hc-ink);
+  --color-ink-muted: var(--hc-ink-muted);
+  --color-line: var(--hc-line);
+  --color-accent: var(--hc-accent);
+  --color-accent-hover: var(--hc-accent-hover);
+  --color-accent-soft: var(--hc-accent-soft);
+  --color-accent-ink: var(--hc-accent-ink);
+  --color-brass: var(--hc-brass);
+  --color-brass-soft: var(--hc-brass-soft);
+  --color-ok: var(--hc-ok);
+  --color-ok-soft: var(--hc-ok-soft);
+  --color-err: var(--hc-err);
+  --color-err-soft: var(--hc-err-soft);
+}
+
+:root {
+  /* Light Canvas — Neutral Porcelain & Slate */
+  --hc-canvas: #F6F7F9;
+  --hc-surface: #FFFFFF;
+  --hc-surface-subtle: #EDF0F4;
+  --hc-ink: #0F172A;
+  --hc-ink-muted: #4B586B;
+  --hc-line: #E0E5EC;
+
+  /* Default Accent Preset: Emerald Forest */
+  --hc-accent: #0B6E5C;
+  --hc-accent-hover: #085648;
+  --hc-accent-soft: #E6F3F0;
+  --hc-accent-ink: #FFFFFF;
+
+  /* Semantic Status (always paired with icon + text) */
+  --hc-brass: #A66E1A;
+  --hc-brass-soft: #FBF3E4;
+  --hc-ok: #157347;
+  --hc-ok-soft: #E8F5EE;
+  --hc-err: #B42318;
+  --hc-err-soft: #FDECEC;
+
+  /* Schematic secondary line tone */
+  --hc-schematic: #3B556E;
+  --hc-schematic-faint: #CBD5E1;
+
+  /* Layout density multiplier */
+  --hc-pad-y: 3.5rem;
+}
+
+/* Accent Preset: Deep Sapphire */
+html[data-accent="sapphire"] {
+  --hc-accent: #1E4E8C;
+  --hc-accent-hover: #173E70;
+  --hc-accent-soft: #E9F0FA;
+}
+
+/* Accent Preset: Slate Plum */
+html[data-accent="plum"] {
+  --hc-accent: #5C3A78;
+  --hc-accent-hover: #4A2D62;
+  --hc-accent-soft: #F1EAF7;
+}
+
+/* Dark Mode — Deep Obsidian & High-Contrast Surfaces */
+html.dark {
+  --hc-canvas: #0A0F14;
+  --hc-surface: #121922;
+  --hc-surface-subtle: #18222D;
+  --hc-ink: #F1F5F9;
+  --hc-ink-muted: #98A6B8;
+  --hc-line: #232F3E;
+
+  --hc-accent: #27B398;
+  --hc-accent-hover: #3BC8AD;
+  --hc-accent-soft: #102B27;
+  --hc-accent-ink: #071311;
+
+  --hc-brass: #E6B156;
+  --hc-brass-soft: #282012;
+  --hc-ok: #46C485;
+  --hc-ok-soft: #10281C;
+  --hc-err: #F07A70;
+  --hc-err-soft: #2B1515;
+
+  --hc-schematic: #7B9BBE;
+  --hc-schematic-faint: #253344;
+  color-scheme: dark;
+}
+
+html.dark[data-accent="sapphire"] {
+  --hc-accent: #679EE8;
+  --hc-accent-hover: #83B2F0;
+  --hc-accent-soft: #132238;
+  --hc-accent-ink: #09111C;
+}
+
+html.dark[data-accent="plum"] {
+  --hc-accent: #B38BD9;
+  --hc-accent-hover: #C4A3E4;
+  --hc-accent-soft: #24192F;
+  --hc-accent-ink: #120B17;
+}
+
+/* Density setting */
+html[data-density="compact"] {
+  --hc-pad-y: 2.25rem;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F5F8F9;
-    color: #1F2D33;
+    background-color: var(--hc-canvas);
+    color: var(--hc-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
-  html.dark {
-    background-color: #08181C;
-    color: #EDF5F6;
-    color-scheme: dark;
-  }
-
   body {
     margin: 0;
     min-height: 100vh;
     overflow-x: clip;
-    background-color: inherit;
-    color: inherit;
+    background-color: var(--hc-canvas);
+    color: var(--hc-ink);
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
-    outline: 3px solid #FF7D43;
+    outline: 2.5px solid var(--hc-accent);
     outline-offset: 2px;
   }
 }
 
-/* Unlayered Urdu Nastaliq overrides so Tailwind leading-* utilities never collapse vertical glyph clearance */
+/* Unlayered Urdu Nastaliq overrides so vertical glyph clearance is never clipped */
 html[lang="ur"] {
   font-family: var(--font-urdu);
   font-size: 16px;
@@ -77,11 +156,11 @@ html[lang="ur"] {
 
 html[lang="ur"] h1 {
   font-family: var(--font-urdu);
-  font-size: clamp(1.7rem, 3.1vw, 2.5rem);
-  line-height: 2.15;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  line-height: 2.2;
   letter-spacing: 0;
-  padding-top: 0.15em;
-  padding-bottom: 0.15em;
+  padding-top: 0.14em;
+  padding-bottom: 0.14em;
 }
 
 html[lang="ur"] h2,
@@ -90,7 +169,7 @@ html[lang="ur"] h4,
 html[lang="ur"] h5,
 html[lang="ur"] h6 {
   font-family: var(--font-urdu);
-  line-height: 2.05;
+  line-height: 2.08;
   letter-spacing: 0;
 }
 
@@ -100,10 +179,14 @@ html[lang="ur"] label,
 html[lang="ur"] button,
 html[lang="ur"] a,
 html[lang="ur"] dt,
-html[lang="ur"] dd {
+html[lang="ur"] dd,
+html[lang="ur"] span {
   font-family: var(--font-urdu);
-  line-height: 2;
   letter-spacing: 0;
+}
+
+html[lang="ur"] .font-mono {
+  font-family: var(--font-mono);
 }
 
 html[lang="ur"] .uppercase {
@@ -115,7 +198,17 @@ html[lang="ur"] .uppercase {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes hc-fade-up {
+/* Subtle architectural blueprint grid (CSS only, zero image files) */
+.hc-blueprint-bg {
+  background-color: var(--hc-canvas);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--hc-line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--hc-line) 55%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Smooth page context entrance animation */
+@keyframes hc-page-enter {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -126,32 +219,101 @@ html[lang="ur"] .uppercase {
   }
 }
 
-.hc-enter {
-  animation: hc-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.hc-page-enter {
+  animation: hc-page-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Route transition hairline progress bar */
+@keyframes hc-progress-sweep {
+  from { transform: scaleX(0); opacity: 1; }
+  70% { transform: scaleX(0.92); opacity: 1; }
+  to { transform: scaleX(1); opacity: 0; }
+}
+
+.hc-route-bar {
+  transform-origin: left center;
+  animation: hc-progress-sweep 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html[dir="rtl"] .hc-route-bar {
+  transform-origin: right center;
+}
+
+/* Calm compositor-only SVG choreography */
+@keyframes hc-svg-draw {
+  0%, 100% { stroke-dashoffset: 0; opacity: 0.9; }
+  50% { stroke-dashoffset: 24; opacity: 0.55; }
+}
+
+@keyframes hc-svg-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes hc-svg-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hc-svg-pulse-ring {
+  0% { transform: scale(0.92); opacity: 0.6; }
+  50% { transform: scale(1.06); opacity: 0.2; }
+  100% { transform: scale(0.92); opacity: 0.6; }
+}
+
+.hc-svg-float {
+  animation: hc-svg-float 5.2s ease-in-out infinite;
+}
+
+.hc-svg-float-delayed {
+  animation: hc-svg-float 6.2s ease-in-out 1.1s infinite;
+}
+
+.hc-svg-spin {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: hc-svg-spin-slow 42s linear infinite;
+}
+
+.hc-svg-dash {
+  animation: hc-svg-draw 4.8s ease-in-out infinite;
+}
+
+.hc-svg-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: hc-svg-pulse-ring 4s ease-in-out infinite;
+}
+
+/* User motion preference OR system reduced-motion */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .hc-enter {
-    animation: none;
-  }
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* Visually hidden skip link */
 .skip-link {
   position: fixed;
   top: -120px;
   left: 16px;
   z-index: 100;
   padding: 10px 18px;
-  background: #065664;
-  color: #FFFFFF;
+  background: var(--hc-accent);
+  color: var(--hc-accent-ink);
   font-weight: 600;
   border-radius: 10px;
   transition: top 160ms ease;
@@ -159,130 +321,4 @@ html[lang="ur"] .uppercase {
 
 .skip-link:focus {
   top: 12px;
-}
-
-/* Subtle architectural grid background for hero only */
-.hc-hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(6, 86, 100, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 86, 100, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-html.dark .hc-hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(39, 179, 188, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(39, 179, 188, 0.07) 1px, transparent 1px);
-}
-
-/* Distinct typography personalities for the 5 new luxury white-first designs */
-.font-editorial {
-  font-family: "Playfair Display", "Georgia", serif;
-}
-
-.font-swiss {
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  letter-spacing: -0.025em;
-}
-
-html[lang="ur"] .font-editorial,
-html[lang="ur"] .font-swiss,
-html[lang="ur"] .font-display {
-  font-family: var(--font-urdu);
-  letter-spacing: 0;
-}
-
-/* Smooth GPU-composited decorative motion (strictly honoring prefers-reduced-motion) */
-@keyframes hc-ecg-run {
-  0% { stroke-dasharray: 240 1200; stroke-dashoffset: 1440; opacity: 0.4; }
-  45% { opacity: 1; }
-  100% { stroke-dasharray: 240 1200; stroke-dashoffset: 0; opacity: 0.35; }
-}
-
-@keyframes hc-orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes hc-orbit-rev {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-@keyframes hc-float-y {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes hc-blink-soft {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
-@keyframes hc-dash {
-  to { stroke-dashoffset: -48; }
-}
-
-.hc-ecg-pulse {
-  animation: hc-ecg-run 4.2s ease-in-out infinite;
-}
-
-.hc-orbit-slow {
-  transform-origin: 140px 140px;
-  animation: hc-orbit 34s linear infinite;
-}
-
-.hc-orbit-reverse {
-  transform-origin: 140px 140px;
-  animation: hc-orbit-rev 26s linear infinite;
-}
-
-.hc-float-gentle {
-  animation: hc-float-y 5.5s ease-in-out infinite;
-}
-
-.hc-soft-blink {
-  animation: hc-blink-soft 3.2s ease-in-out infinite;
-}
-
-.hc-dash-flow {
-  animation: hc-dash 4s linear infinite;
-}
-
-/* Swiss architectural canvas */
-.hc-swiss-canvas {
-  background-color: #FAFBFB;
-  background-image: url("/assets/backgrounds/bg-swiss-grid.svg");
-  background-size: 96px 96px;
-}
-
-html.dark .hc-swiss-canvas {
-  background-color: #071417;
-  background-image:
-    linear-gradient(to right, rgba(39, 179, 188, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(39, 179, 188, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Subtle paper feel for Warm Humanist */
-.hc-humanist-canvas {
-  background-color: #FCFBF9;
-  background-image: radial-gradient(rgba(13, 140, 147, 0.05) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-html.dark .hc-humanist-canvas {
-  background-color: #0B191B;
-  background-image: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hc-ecg-pulse,
-  .hc-orbit-slow,
-  .hc-orbit-reverse,
-  .hc-float-gentle,
-  .hc-soft-blink,
-  .hc-dash-flow {
-    animation: none !important;
-  }
 }

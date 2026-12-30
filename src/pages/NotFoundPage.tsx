@@ -1,32 +1,33 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { LostCompassSvg } from '../components/SvgArtwork';
 
 export function NotFoundPage() {
-  const { copy, designMeta } = useApp();
-  const { headingFont, btnRadius } = designMeta.styles;
+  const { copy, dir, lang } = useApp();
+  const arrow = dir === 'rtl' ? 'rotate-180' : '';
 
   return (
-    <div className="hc-enter mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6 sm:py-24">
-      <img
-        src="/assets/states/state-404.webp"
-        alt="404 illustration"
-        className="mb-4 h-48 w-48 object-contain sm:h-56 sm:w-56"
-      />
-      <p className="font-display text-5xl font-bold tabular-nums text-[#0D8C93] dark:text-[#5CD3DA]">
-        404
-      </p>
-      <h1 className={`${headingFont} mt-3 text-2xl font-bold text-[#0A3F4A] sm:text-3xl dark:text-white`}>
-        {copy.notFound.title}
-      </h1>
-      <p className="mt-3 text-sm leading-relaxed text-[#52656E] dark:text-[#B5CCD1]">
-        {copy.notFound.body}
-      </p>
-      <Link
-        to="/"
-        className={`mt-8 inline-flex min-h-[48px] items-center justify-center bg-[#065664] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0A3F4A] dark:bg-[#0D8C93] dark:hover:bg-[#12A3AB] ${btnRadius}`}
-      >
-        {copy.notFound.backHome}
-      </Link>
+    <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-20 text-center sm:px-6">
+      <LostCompassSvg className="mb-6 h-32 w-32" />
+      <p className="font-mono text-xs font-semibold text-[var(--hc-accent)]">404 · PAGE NOT FOUND</p>
+      <h1 className="mt-2 font-display text-3xl font-bold text-[var(--hc-ink)]">{copy.notFound.title}</h1>
+      <p className="mt-2 text-sm leading-relaxed text-[var(--hc-ink-muted)]">{copy.notFound.body}</p>
+      <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <Link
+          to="/"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--hc-accent)] px-5 text-sm font-semibold text-[var(--hc-accent-ink)] hover:bg-[var(--hc-accent-hover)]"
+        >
+          <span>{copy.notFound.backHome}</span>
+          <ArrowRight className={`h-4 w-4 ${arrow}`} aria-hidden="true" />
+        </Link>
+        <Link
+          to="/portal"
+          className="inline-flex min-h-[44px] items-center rounded-xl border border-[var(--hc-line)] bg-[var(--hc-surface)] px-5 text-sm font-semibold text-[var(--hc-ink)] hover:border-[var(--hc-accent)]"
+        >
+          {lang === 'ur' ? 'ممبر پورٹل کھولیں' : 'Open Member Portal'}
+        </Link>
+      </div>
     </div>
   );
 }

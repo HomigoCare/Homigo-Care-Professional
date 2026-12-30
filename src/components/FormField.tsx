@@ -9,11 +9,10 @@ interface BaseProps {
 }
 
 const controlBase =
-  'block w-full min-h-[48px] rounded-xl border bg-white px-4 py-2.5 text-[15px] text-[#1F2D33] placeholder:text-[#71828A] transition-colors ' +
-  'border-[#CBD8DC] hover:border-[#0D8C93] focus:border-[#065664] focus:outline-none ' +
-  'dark:bg-[#0B1F24] dark:text-[#EDF5F6] dark:border-[#24464F] dark:placeholder:text-[#7C9AA1] dark:hover:border-[#27B3BC] dark:focus:border-[#27B3BC]';
+  'block w-full min-h-[46px] rounded-xl border bg-[var(--hc-surface)] px-4 py-2.5 text-[15px] text-[var(--hc-ink)] placeholder:text-[var(--hc-ink-muted)]/70 transition-colors ' +
+  'border-[var(--hc-line)] hover:border-[var(--hc-accent)]/60 focus:border-[var(--hc-accent)] focus:outline-none';
 
-const controlError = 'border-[#C62828] dark:border-[#F28B82]';
+const controlError = 'border-[var(--hc-err)]';
 
 export function TextField({
   id,
@@ -27,10 +26,10 @@ export function TextField({
   const describedBy = [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#1F2D33] dark:text-[#EDF5F6]">
+      <label htmlFor={id} className="block text-sm font-medium text-[var(--hc-ink)]">
         {label}
         {required ? (
-          <span className="ms-1 text-[#C62828] dark:text-[#F28B82]" aria-hidden="true">
+          <span className="ms-1 text-[var(--hc-err)]" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -44,12 +43,12 @@ export function TextField({
         {...rest}
       />
       {hint && !error ? (
-        <p id={`${id}-hint`} className="text-xs leading-relaxed text-[#5B6B73] dark:text-[#A6C0C5]">
+        <p id={`${id}-hint`} className="text-xs leading-relaxed text-[var(--hc-ink-muted)]">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium leading-relaxed text-[#C62828] dark:text-[#F28B82]">
+        <p id={`${id}-error`} role="alert" className="text-xs font-medium leading-relaxed text-[var(--hc-err)]">
           {error}
         </p>
       ) : null}
@@ -70,10 +69,10 @@ export function SelectField({
   const describedBy = [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#1F2D33] dark:text-[#EDF5F6]">
+      <label htmlFor={id} className="block text-sm font-medium text-[var(--hc-ink)]">
         {label}
         {required ? (
-          <span className="ms-1 text-[#C62828] dark:text-[#F28B82]" aria-hidden="true">
+          <span className="ms-1 text-[var(--hc-err)]" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -89,12 +88,12 @@ export function SelectField({
         {children}
       </select>
       {hint && !error ? (
-        <p id={`${id}-hint`} className="text-xs leading-relaxed text-[#5B6B73] dark:text-[#A6C0C5]">
+        <p id={`${id}-hint`} className="text-xs leading-relaxed text-[var(--hc-ink-muted)]">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium leading-relaxed text-[#C62828] dark:text-[#F28B82]">
+        <p id={`${id}-error`} role="alert" className="text-xs font-medium leading-relaxed text-[var(--hc-err)]">
           {error}
         </p>
       ) : null}
@@ -115,10 +114,10 @@ export function TextareaField({
   const describedBy = [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#1F2D33] dark:text-[#EDF5F6]">
+      <label htmlFor={id} className="block text-sm font-medium text-[var(--hc-ink)]">
         {label}
         {required ? (
-          <span className="ms-1 text-[#C62828] dark:text-[#F28B82]" aria-hidden="true">
+          <span className="ms-1 text-[var(--hc-err)]" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -133,12 +132,12 @@ export function TextareaField({
         {...rest}
       />
       {hint && !error ? (
-        <p id={`${id}-hint`} className="text-xs leading-relaxed text-[#5B6B73] dark:text-[#A6C0C5]">
+        <p id={`${id}-hint`} className="text-xs leading-relaxed text-[var(--hc-ink-muted)]">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium leading-relaxed text-[#C62828] dark:text-[#F28B82]">
+        <p id={`${id}-error`} role="alert" className="text-xs font-medium leading-relaxed text-[var(--hc-err)]">
           {error}
         </p>
       ) : null}

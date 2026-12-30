@@ -20,23 +20,19 @@
   - `docs/reference/INDEX.md` — Archive inventory & priority rules
   - `docs/reference/` — All original imported PDFs, HTML, MDs, JPGs, ZIPs, and extracted assets/Stage 1 code
 
-## 3. Official Design Tokens (Winning Spec: Handoff Guide & Blueprint V3)
+## 3. Active Design System ("Meridian" — Zero-Meter Custom SVG-First)
+*(Replaces the legacy PDF `#065664` + `#FF7D43` palette, raster photos, and floating `Design 1 · 6 Styles` drawer.)*
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--color-primary` | `#065664` | Deep Teal — buttons, headings, links (white text 8.3:1) |
-| `--color-primary-pressed` | `#0A3F4A` | Dark Teal — footer, pressed states |
-| `--color-teal` | `#0D8C93` | Icons, secondary accents |
-| `--color-turquoise` | `#27B3BC` | Progress bars, charts (never small text on white) |
-| `--color-accent` | `#FF7D43` | Orange — **one featured action per screen** (dark ink text 5.6:1; never white text!) |
-| `--color-gold` | `#FEB83C` | Badges, stars |
-| `--color-soft-teal` | `#E6F5F6` | Section backgrounds |
-| `--color-surface` / `--color-surface-alt` | `#FFFFFF` / `#F5F8F9` | Cards / input backgrounds |
-| `--color-ink` / `--color-gray` | `#1F2D33` / `#5B6B73` | Body text (14.2:1) / secondary text (5.5:1) |
-| `--color-success` / `--warning` / `--error` | `#2E9E5B` / `#B7791F` / `#C62828` | Always paired with icon + text |
-| Fonts | `Poppins` (600–700 headings), `Inter` (400 body), `Noto Nastaliq Urdu` (+2px, line-height 1.9) | Bilingual EN (LTR) / UR (RTL) |
-| Grid / Radius / Targets | `8px` grid (`4/8/16/24/32/48px`), controls `12px`, cards `16px`, tap min `48px`, focus ring `3px solid #FF7D43` | WCAG 2.1 AA |
-
-*(Note: Official `HOMIGO_assets/README.md` measured `#0B5764`/`#FB7A51`; outdated WA0150 screenshot shows `#0D5C6A`/`#F97E4E`. Standardizing on `#065664`/`#FF7D43` per Handoff Guide & V3 unless founder overrides.)*
+| `--hc-canvas` | `#F6F7F6` (Dark: `#0A0F14`) | Calm warm off-white canvas / deep slate dark mode |
+| `--hc-surface` | `#FFFFFF` (Dark: `#111820`) | Cards, architectural sidebars, schematic panels |
+| `--hc-ink` / `--hc-ink-muted` | `#0F172A` / `#475569` (Dark: `#E9EEF2` / `#94A3B8`) | High-contrast body and muted text |
+| `--hc-line` | `#E2E8E5` (Dark: `#212C38`) | Crisp 1px hairlines & blueprint grid |
+| `--hc-accent` presets | **Emerald** `#0B6E5C` (default) · **Sapphire** `#1E4E8C` · **Plum** `#5C3A78` | Live switchable accent applied to UI + all SVGs |
+| `--hc-brass` / `--hc-ok` / `--hc-err` | Status semantics paired with icon + text | Honest setup/connected/error feedback |
+| Fonts | `Bricolage Grotesque` (display), `DM Sans` (body), `IBM Plex Mono` (IDs/steps), `Noto Nastaliq Urdu` (RTL) | Bilingual EN (LTR) / UR (RTL) |
+| Custom Settings | Accent palette, Light/Dark, EN/UR, Density (`Comfortable`/`Compact`), Motion (`Smooth`/`Reduced`) | Live controls on `/settings` & `/portal/settings` |
+| Imagery | **100% bespoke inline SVG artwork** (`src/components/SvgArtwork.tsx`, `BrandMark.tsx`) — **0 `<img>` raster photos in `src/`** | Crisp at every DPR, instant theme adaptation |
 
 ## 4. Key Conflicts Found During Full Audit
 1. **Stack conflict:** Older Blueprints & V3 propose Firebase (+ Next.js in legacy plan); **Handoff Guide overrides -> Supabase + Vite + React + Cloudflare Pages**.
@@ -99,23 +95,29 @@
     - Polished desktop footer bottom padding (`lg:pb-12` -> `lg:pb-20`) so footer `Subscribe` button and copyright bar cleanly clear the floating `Design 1 · 6 Styles` button.
     - Verified local draft autosave survives reload, `shell.php.pdf` blocked, `BSN_Transcript_2026.pdf` SHA-256 rendered, `/admin` locked unauthenticated, mobile `390x844` `0` overflow, desktop `0` overflow, security grep (`0` unsafe HTML/eval/service_role/secret matches).
 
+- [x] **Brand-New "Meridian" SVG-First Redesign & Wayfinding Overhaul:**
+  - Deleted legacy PDF design modules (`HomeDesigns.tsx`, `DesignSwitcher.tsx`, `AnimatedSvgs.tsx`, `designs.ts`) and removed all raster `<img>` / `/assets/` references (**`0` `<img>` tags in `src/`**).
+  - Replaced brand logo & favicon with bespoke geometric inline SVG (`BrandMark.tsx`, `/public/brand/favicon/favicon.svg`) and created 13 theme-aware animated inline SVG schematics (`src/components/SvgArtwork.tsx`) that adapt automatically to Light/Dark & Emerald/Sapphire/Plum accents.
+  - Added explicit wayfinding across every route: route-sweep progress bar + page entrance transitions (`Layout.tsx`), `PageContextHeader` breadcrumbs/purpose bars, and `NextStepBar` forward/back navigation (`src/components/PageContext.tsx`).
+  - Added dedicated `/roadmap` (all Phases 0–5 mapped honestly with live DB status) and `/settings` (`AppearanceControls.tsx`: Accent, Light/Dark, EN/UR, Density, Motion, Reset).
+  - Rebuilt Member Dashboard (`/portal`) around a single clear `"Your next step right now"` banner, interactive 5-step journey map (`01 Account` -> `05 Decision`), 4 separate review claim rows, and `VaultSchematicSvg`.
+  - Fixed Round 1 critique defect (duplicate `"Local draft mode"` line in `PortalShell.tsx` sidebar -> `"Guest preview · sign in to sync"`), tightened hero padding so the 5-step cards peek above the 900px laptop fold, and added `direction="ltr"` to schematic SVGs so monospace badges stay aligned in Urdu RTL.
+  - **Verification (Round 2 Playwright CLI + Unit Tests):** Unit tests **20/20 passed** (`validation.test.ts` 10/10 + `portalLogic.test.ts` 10/10). Verified Desktop `1440x900` (`/`, `/portal`, `/settings` Deep Sapphire Dark Mode, `/portal` Urdu RTL) and Mobile `390x844` (`/`, `/portal`): **`imgs: 0`**, **`overflowX: 0`**, combined mobile sticky chrome **`120px` (`14.2%` of `844px`)**, and **`Database: Connected`** (live PostgREST probe confirmed `profiles`/`documents` return HTTP `401` / `42501` RLS-protected).
+
 ## 6. Pending (Action Required / Next Phases)
 - [x] **AI Studio Secrets connected (`VITE_*` verified live in Vite dev server):** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_TURNSTILE_SITE_KEY` are set and active; `VITE_ENABLE_EDGE_ENQUIRY` is currently `false` (direct insert-only RLS mode).
-- [x] **Live `enquiries` table verified (`HTTP 201 Created`):** Form submissions on `/contact` now persist into Supabase.
-- [ ] **Run SQL migrations `002`, `004`, and `005` in Supabase SQL Editor** (follow `/docs/CONNECTOR_GUIDE_PHASE_2_3.md`). Live probe confirmed `profiles` and `documents` currently return HTTP `404`.
-- [ ] **Configure Supabase Auth & OTP templates + private Storage buckets** (`private-documents`, `private-videos` — keep **private**, never public).
-- [ ] **Deploy Edge Functions & server-only secrets:** Deploy `submit-enquiry` (optional Turnstile), `submit-application`, `get-document-link`, `set-verification`, and `grant-role`; set `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, and `ALLOWED_ORIGIN` inside **Supabase Dashboard → Edge Functions → Secrets** (never `VITE_*`).
-- [ ] **Bootstrap founder `super_admin` role & re-test end-to-end** using the 7-step checklist in `/docs/CONNECTOR_GUIDE_PHASE_2_3.md`.
+- [x] **Live `enquiries` table verified (`HTTP 201 Created`):** Form submissions on `/contact` persist into Supabase.
+- [x] **Phase 2/3 tables detected live (`42501` permission denied = tables exist & RLS is locked):** `profiles` and `documents` no longer return `404`; the sidebar reports `Database: Connected` once the async probe completes.
+- [ ] **Complete remaining Auth, Storage buckets & Edge Functions** per `/docs/CONNECTOR_GUIDE_PHASE_2_3.md`: configure Auth/OTP email templates & redirects, create private buckets (`private-documents`, `private-videos`), deploy Edge Functions (`submit-enquiry`, `submit-application`, `get-document-link`, `set-verification`, `grant-role`) with server-only secrets (`SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, `ALLOWED_ORIGIN`).
+- [ ] **Bootstrap founder `super_admin` role & re-test authenticated end-to-end flows** using the 7-step checklist in `/docs/CONNECTOR_GUIDE_PHASE_2_3.md`.
 - [ ] **Delete diagnostic row `HC-E080578E`** from `public.enquiries` in Supabase Table Editor when convenient.
 - [ ] **Cloudflare Pages Env Vars & GitHub sync:** Mirror the client `VITE_*` variables in Cloudflare Pages, push updates via GitHub panel, and clean up old root clutter.
 - [ ] **Human reviews before real public launch / real CNIC uploads:** Formal Pakistani legal review of draft Policies (PECA 2016 / data protection), native clinical Urdu copy review, and pre-real-CNIC checklist in Connector Guide.
 - [ ] **Phase 4+:** 5-stage screening assessments, practical/video review pipeline, QR membership IDs, approved public directory gate.
 
 ## 7. Bugs / Risks
-- **Phase 2/3 tables not yet created in Supabase:** `profiles` and `documents` return HTTP `404` during live probe (expected until migrations `004` & `005` are executed). UI honestly stays in Setup / Local Draft mode; server sync, OTP, private uploads, and staff review remain paused until connected.
+- **Unauthenticated `401` console logs from live RLS probe:** Because `profiles` and `documents` are RLS-protected, signed-out visits trigger HTTP `401` (`42501`) in browser devtools while verifying table existence. This is expected security behavior when anon cannot read private applicant rows; full authenticated sign-in, profile sync, upload, and staff review flows remain **unverified live** until Auth/buckets/Edge Functions are tested with a signed-in account.
 - **Diagnostic row in Supabase:** Test submission `HC-E080578E` (`Connectivity Diagnostic` / `diagnostic@homigocare.test`) was inserted into `public.enquiries` during live verification — delete it in Supabase Table Editor when convenient.
-- **Unverified optional tables & Edge Functions:** `policy_consents`, `newsletter_subscriptions`, and all 5 Edge Functions have not been executed live yet (pending user connector setup).
-- **Asset note:** 3D house-hands-heart icon is raster PNG/WebP only; official vector SVG from designer is still pending.
+- **Unverified optional tables & Edge Functions:** `policy_consents`, `newsletter_subscriptions`, and all 5 Edge Functions have not been executed live yet.
 - **Legal / Urdu drafts:** Privacy Policy, Terms of Use, Code of Conduct, and Urdu text are drafts awaiting formal review before launch.
 - **Remote GitHub cleanup:** Reference files are organized inside `docs/reference/` locally; remote repo root still reflects previous push until synced.
-- **Duplicate images:** `1798597626335.jpg` & `1798597627353.jpg` are byte-identical; `IMG-20260922-WA0003/0004/0008.jpg` are compressed copies of high-res logos.

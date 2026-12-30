@@ -1,177 +1,167 @@
-import { useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ClipboardList, Shield } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileText, Info } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { StatusNotice } from '../components/StatusNotice';
-import { GuideCharacter } from '../components/AnimatedSvgs';
-import { PATHWAY_CHARACTER_MAP, PATHWAY_OBJECT_MAP } from '../config/designs';
 import type { PathwayItem } from '../content/siteContent';
+import { StatusNotice } from '../components/StatusNotice';
+import { NextStepBar, PageContextHeader } from '../components/PageContext';
+import { PathwaySvg, VideoBriefingSvg } from '../components/SvgArtwork';
 
 export function JoinPage() {
-  const { copy, dir, designMeta, lang } = useApp();
+  const { copy, dir, lang } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
-  const arrowClass = dir === 'rtl' ? 'rotate-180' : '';
-  const { cardRadius, border, surface, surfaceAlt, headingFont, btnRadius } = designMeta.styles;
+  const arrow = dir === 'rtl' ? 'rotate-180' : '';
 
-  const trackParam = searchParams.get('track');
-  const activeId: PathwayItem['id'] = useMemo(() => {
-    const valid = copy.join.pathways.some((p) => p.id === trackParam);
-    return valid ? (trackParam as PathwayItem['id']) : copy.join.pathways[0].id;
-  }, [copy.join.pathways, trackParam]);
+  const paramTrack = searchParams.get('track') as PathwayItem['id'] | null;
+  const validIds = copy.join.pathways.map((p) => p.id);
+  const initialId: PathwayItem['id'] = paramTrack && validIds.includes(paramTrack) ? paramTrack : 'student';
+  const [activeId, setActiveId] = useState<PathwayItem['id']>(initialId);
+
+  useEffect(() => {
+    if (paramTrack && validIds.includes(paramTrack)) {
+      setActiveId(paramTrack);
+    }
+  }, [paramTrack]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const active = copy.join.pathways.find((p) => p.id === activeId) ?? copy.join.pathways[0];
-  const characterSrc = PATHWAY_CHARACTER_MAP[active.id] ?? '/assets/characters/doctor-female-senior.webp';
-  const objectSrc = PATHWAY_OBJECT_MAP[active.id] ?? '/assets/objects/obj-stethoscope.webp';
 
   function selectTrack(id: PathwayItem['id']) {
+    setActiveId(id);
     setSearchParams({ track: id }, { replace: true });
   }
 
   return (
-    <div className="hc-enter mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <header className="space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
-          {copy.join.kicker}
-        </p>
-        <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
-          {copy.join.title}
-        </h1>
-        <p className="max-w-3xl text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-          {copy.join.intro}
-        </p>
-      </header>
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <PageContextHeader
+        breadcrumbs={[
+          { label: lang === 'ur' ? 'ہوم' : 'Home', to: '/' },
+          { label: copy.nav.join },
+          { label: active.title },
+        ]}
+        contextLine={lang === 'ur' ? 'مرحلہ 1 از 5 · کیٹیگری کا انتخاب' : 'Step 1 of 5 · Choose Pathway'}
+        title={copy.join.title}
+        purpose={copy.join.intro}
+      />
 
-      <StatusNotice tone="info" className="mt-6">
-        {copy.join.internalNotice}
-      </StatusNotice>
-
-      {/* Pathway selector tabs */}
       <div
         role="tablist"
-        aria-label={copy.join.kicker}
-        className={`mt-8 flex flex-wrap gap-2 border-b pb-3 ${border}`}
+        aria-label={copy.join.title}
+        className="mb-8 flex gap-1.5 overflow-x-auto rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface-subtle)] p-1.5"
       >
-        {copy.join.pathways.map((pathway) => {
-          const isSelected = pathway.id === active.id;
+        {copy.join.pathways.map((item) => {
+          const selected = item.id === active.id;
           return (
             <button
-              key={pathway.id}
+              key={item.id}
               type="button"
               role="tab"
-              aria-selected={isSelected}
-              aria-controls={`panel-${pathway.id}`}
-              id={`tab-${pathway.id}`}
-              onClick={() => selectTrack(pathway.id)}
-              className={`min-h-[48px] border px-4 py-2 text-sm font-semibold transition-colors ${btnRadius} ${
-                isSelected
-                  ? 'border-[#065664] bg-[#065664] text-white dark:border-[#27B3BC] dark:bg-[#0D8C93] dark:text-white'
-                  : `${border} ${surface} text-[#3C4F57] hover:border-[#0D8C93] hover:text-[#065664] dark:text-[#C5DCE0] dark:hover:border-[#27B3BC]`
+              aria-selected={selected}
+              onClick={() => selectTrack(item.id)}
+              className={`min-h-[44px] flex-1 shrink-0 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors ${
+                selected
+                  ? 'bg-[var(--hc-surface)] text-[var(--hc-accent)] shadow-sm'
+                  : 'text-[var(--hc-ink-muted)] hover:text-[var(--hc-ink)]'
               }`}
             >
-              {pathway.title}
+              {item.title}
             </button>
           );
         })}
       </div>
 
-      {/* Active pathway detail panel with transparent cutout & 3D object */}
-      <section
-        role="tabpanel"
-        id={`panel-${active.id}`}
-        aria-labelledby={`tab-${active.id}`}
-        className={`mt-6 overflow-hidden border ${border} ${surface} ${cardRadius} p-6 sm:p-9`}
-      >
-        <div className="grid grid-cols-1 gap-8 border-b border-[#E4ECEE] pb-8 lg:grid-cols-12 lg:items-center dark:border-[#1E3E46]">
-          <div className="space-y-3 lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <img
-                src={objectSrc}
-                alt=""
-                aria-hidden="true"
-                className="h-12 w-12 shrink-0 rounded-xl border border-[#DCE6E8] bg-[#F5F8F9] object-contain p-1 dark:border-[#24464F] dark:bg-[#0B1F24]"
-              />
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#0D8C93] dark:text-[#5CD3DA]">
-                {active.statusLabel}
-              </p>
+      <section role="tabpanel" className="rounded-3xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-6 sm:p-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-8">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <PathwaySvg pathway={active.id} className="h-24 w-24 shrink-0" />
+              <div className="space-y-2">
+                <p className="font-mono text-xs font-medium text-[var(--hc-accent)]">
+                  {active.statusLabel}
+                </p>
+                <h2 className="font-display text-2xl font-bold text-[var(--hc-ink)] sm:text-3xl">{active.title}</h2>
+                <p className="text-sm leading-relaxed text-[var(--hc-ink-muted)] sm:text-[15px]">{active.subtitle}</p>
+              </div>
             </div>
-            <h2 className={`${headingFont} text-2xl font-bold text-[#0A3F4A] sm:text-3xl dark:text-white`}>
-              {active.title}
-            </h2>
-            <p className="text-sm font-medium text-[#3C4F57] dark:text-[#B8D0D5]">
-              {active.subtitle}
-            </p>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#52656E] dark:text-[#A6C0C5]">
-              {active.audience}
-            </p>
-            <div className="pt-2">
+
+            <div className="grid grid-cols-1 gap-6 border-t border-[var(--hc-line)] pt-6 md:grid-cols-2">
+              <div className="space-y-3">
+                <h3 className="flex items-center gap-2 font-display text-base font-bold text-[var(--hc-ink)]">
+                  <CheckCircle2 className="h-4 w-4 text-[var(--hc-accent)]" aria-hidden="true" />
+                  <span>{lang === 'ur' ? 'کون اہل ہے' : 'Who this track is for'}</span>
+                </h3>
+                <p className="text-sm leading-relaxed text-[var(--hc-ink-muted)]">{active.audience}</p>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="flex items-center gap-2 font-display text-base font-bold text-[var(--hc-ink)]">
+                  <FileText className="h-4 w-4 text-[var(--hc-accent)]" aria-hidden="true" />
+                  <span>{copy.join.requirementsHeading}</span>
+                </h3>
+                <ul className="space-y-2.5 text-sm leading-relaxed text-[var(--hc-ink-muted)]">
+                  {active.requirements.map((line) => (
+                    <li key={line} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--hc-brass)]" aria-hidden="true" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <aside className="flex flex-col justify-between gap-6 rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-canvas)] p-6 lg:col-span-4">
+            <div className="space-y-3">
+              {active.id === 'student' ? (
+                <div className="space-y-2">
+                  <VideoBriefingSvg />
+                  <p className="text-xs leading-relaxed text-[var(--hc-ink-muted)]">
+                    {lang === 'ur'
+                      ? 'طلبہ سے درخواست کے وقت مختصر 1 منٹ کی تعارفی ویڈیو لی جا سکتی ہے۔'
+                      : 'Students may record a brief 1-minute introduction clip inside the secure portal once live.'}
+                  </p>
+                </div>
+              ) : null}
+
+              <h3 className="flex items-center gap-2 font-display text-base font-bold text-[var(--hc-ink)]">
+                <Info className="h-4 w-4 text-[var(--hc-accent)]" aria-hidden="true" />
+                <span>{copy.join.assessmentHeading}</span>
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--hc-ink-muted)]">{active.assessmentNote}</p>
+            </div>
+
+            <div className="space-y-2.5 border-t border-[var(--hc-line)] pt-5">
               <Link
-                to={`/contact?kind=${active.id}`}
-                className={`inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 bg-[#FF7D43] px-5 text-sm font-semibold text-[#1F2D33] transition-colors hover:bg-[#F26B30] ${btnRadius}`}
+                to="/auth?mode=signup"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--hc-accent)] px-4 text-sm font-semibold text-[var(--hc-accent-ink)] hover:bg-[var(--hc-accent-hover)]"
               >
-                <span>{copy.join.startInterestCta}</span>
-                <ArrowRight className={`h-4 w-4 ${arrowClass}`} aria-hidden="true" />
+                <span>{lang === 'ur' ? 'یہ راستہ شروع کریں' : 'Start this pathway'}</span>
+                <ArrowRight className={`h-4 w-4 ${arrow}`} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact"
+                className="flex min-h-[42px] w-full items-center justify-center rounded-xl border border-[var(--hc-line)] bg-[var(--hc-surface)] px-4 text-xs font-semibold text-[var(--hc-ink)] hover:border-[var(--hc-accent)]"
+              >
+                {copy.join.startInterestCta}
               </Link>
             </div>
-          </div>
-
-          <div className={`relative flex flex-col items-center justify-end overflow-hidden border ${border} ${surfaceAlt} ${cardRadius} lg:col-span-5`}>
-            <div className="flex w-full items-end justify-center px-4 pt-5">
-              {active.id === 'student' ? (
-                <GuideCharacter
-                  variant="student-video"
-                  alt={lang === 'ur' ? 'طلبہ کی ویڈیو رہنمائی کی اینیمیٹڈ مثال' : 'Animated illustration of healthcare student preparing video introduction'}
-                  className="h-64 w-auto sm:h-72"
-                />
-              ) : (
-                <img
-                  src={characterSrc}
-                  alt={lang === 'ur' ? `${active.title} کی مثالی تصویر` : `Illustrative visual representing ${active.title} pathway`}
-                  className="h-64 w-auto select-none object-contain object-bottom drop-shadow-[0_14px_26px_rgba(6,86,100,0.14)] sm:h-72"
-                  loading="lazy"
-                />
-              )}
-            </div>
-            <p className="w-full border-t border-[#DCE6E8]/70 bg-white/80 px-3 py-2 text-center text-[11px] text-[#52656E] backdrop-blur-sm dark:border-[#1E3E46] dark:bg-[#0A1E23]/80 dark:text-[#A6C0C5]">
-              {lang === 'ur'
-                ? 'مثالی برانڈ کردار — حقیقی امیدوار نہیں'
-                : 'Illustrative pathway visual · Not a real applicant'}
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-          <div className="space-y-4">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-[#0A3F4A] dark:text-white">
-              <ClipboardList className="h-5 w-5 text-[#0D8C93] dark:text-[#5CD3DA]" aria-hidden="true" />
-              <span>{copy.join.requirementsHeading}</span>
-            </h3>
-            <ul className="space-y-3 text-sm leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-              {active.requirements.map((req) => (
-                <li key={req} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2E9E5B] dark:text-[#5FD08E]" aria-hidden="true" />
-                  <span>{req}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={`space-y-4 border ${border} ${surfaceAlt} ${cardRadius} p-5 sm:p-6`}>
-            <h3 className="flex items-center gap-2 text-base font-semibold text-[#0A3F4A] dark:text-white">
-              <Shield className="h-5 w-5 text-[#065664] dark:text-[#5CD3DA]" aria-hidden="true" />
-              <span>{copy.join.assessmentHeading}</span>
-            </h3>
-            <p className="text-sm leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-              {active.assessmentNote}
-            </p>
-            <img
-              src={active.id === 'student' ? '/assets/workflow/video-guide.webp' : '/assets/workflow/five-stage-path.webp'}
-              alt={lang === 'ur' ? 'جائزے اور تصدیق کے مراحل' : 'Verification and assessment stages visual'}
-              className="mt-2 aspect-[16/9] w-full rounded-xl border border-[#DCE6E8]/70 object-cover dark:border-[#1E3E46]"
-              loading="lazy"
-            />
-          </div>
+          </aside>
         </div>
       </section>
+
+      <div className="mt-8">
+        <StatusNotice tone="warning" title={copy.join.kicker}>
+          <p>{copy.join.internalNotice}</p>
+        </StatusNotice>
+      </div>
+
+      <NextStepBar
+        backTo="/"
+        backLabel={lang === 'ur' ? 'واپس ہوم پر' : 'Back to Home'}
+        nextEyebrow={lang === 'ur' ? 'مرحلہ 2 از 5 · اکاؤنٹ' : 'Step 2 of 5 · Account'}
+        nextTitle={lang === 'ur' ? 'اکاؤنٹ بنائیں یا ڈرافٹ پورٹل کھولیں' : 'Create your account or draft your profile right away'}
+        nextTo="/portal/profile"
+        nextLabel={lang === 'ur' ? 'پروفائل شروع کریں' : 'Continue to Profile'}
+      />
     </div>
   );
 }

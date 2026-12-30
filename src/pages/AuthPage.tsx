@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, KeyRound, Lock, Mail, ShieldCheck, UserPlus } from 'lucide-react';
+import { ArrowRight, KeyRound, Lock, Mail, UserPlus } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -8,16 +8,17 @@ import { PORTAL_COPY } from '../content/portalCopy';
 import { evaluatePasswordStrength, isValidOtpCode, type PathwayType } from '../lib/portalLogic';
 import { StatusNotice } from '../components/StatusNotice';
 import { SelectField, TextField } from '../components/FormField';
+import { NextStepBar, PageContextHeader } from '../components/PageContext';
+import { AuthSchematicSvg } from '../components/SvgArtwork';
 
 type AuthMode = 'signin' | 'signup' | 'verify' | 'recover';
 
 export function AuthPage() {
-  const { lang, dir, designMeta } = useApp();
+  const { lang, dir } = useApp();
   const { user, isConfigured, phase2Ready } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const t = PORTAL_COPY[lang].auth;
-  const { cardRadius, border, surface, surfaceAlt, headingFont, btnRadius } = designMeta.styles;
   const arrowClass = dir === 'rtl' ? 'rotate-180' : '';
 
   const initialMode = (searchParams.get('mode') as AuthMode) || 'signin';
@@ -61,11 +62,8 @@ export function AuthPage() {
     try {
       if (mode === 'signin') {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-        if (error) {
-          setErrorMsg(error.message);
-        } else {
-          navigate('/portal');
-        }
+        if (error) setErrorMsg(error.message);
+        else navigate('/portal');
       } else if (mode === 'signup') {
         if (fullName.trim().length < 2) {
           setErrorMsg(lang === 'ur' ? 'مکمل نام درج کریں (کم از کم 2 حروف)۔' : 'Enter your full name (min 2 characters).');
@@ -102,11 +100,8 @@ export function AuthPage() {
             token: otp.trim(),
             type: 'signup',
           });
-          if (error) {
-            setErrorMsg(error.message);
-          } else {
-            navigate('/portal');
-          }
+          if (error) setErrorMsg(error.message);
+          else navigate('/portal');
         }
       } else if (mode === 'recover') {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
@@ -128,59 +123,51 @@ export function AuthPage() {
   }
 
   return (
-    <div className="hc-enter mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <PageContextHeader
+        breadcrumbs={[
+          { label: lang === 'ur' ? 'ہوم' : 'Home', to: '/' },
+          { label: lang === 'ur' ? 'اکاؤنٹ رسائی' : 'Account Access' },
+        ]}
+        contextLine={lang === 'ur' ? 'مرحلہ 1 از 5 · لاگ ان اور OTP' : 'Phase 2 · Step 1 of 5'}
+        title={
+          mode === 'signin'
+            ? t.signInTitle
+            : mode === 'signup'
+              ? t.signUpTitle
+              : mode === 'verify'
+                ? t.verifyTitle
+                : t.recoverTitle
+        }
+        purpose={t.subtitle}
+      />
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left: Calm info column */}
+        {/* Left: SVG sequence + honest status */}
         <div className="space-y-5 lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
-            {t.kicker}
-          </p>
-          <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
-            {mode === 'signin'
-              ? t.signInTitle
-              : mode === 'signup'
-                ? t.signUpTitle
-                : mode === 'verify'
-                  ? t.verifyTitle
-                  : t.recoverTitle}
-          </h1>
-          <p className="text-sm leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-            {t.subtitle}
-          </p>
-
-          <div className={`border ${border} ${surfaceAlt} ${cardRadius} p-5 text-xs leading-relaxed text-[#42555E] dark:text-[#C5DCE0]`}>
-            <div className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0D8C93] dark:text-[#5CD3DA]" aria-hidden="true" />
-              <div>
-                <p className="font-semibold text-[#0A3F4A] dark:text-white">{t.connectorNoticeTitle}</p>
-                <p className="mt-1">{t.connectorNoticeBody}</p>
-                <p className="mt-2 font-medium text-[#065664] dark:text-[#5CD3DA]">
-                  {phase2Ready
-                    ? lang === 'ur'
-                      ? 'فیز 2 ڈیٹا بیس ٹیبلز: لائیو کنیکٹڈ'
-                      : 'Phase 2 database tables: Live & connected'
-                    : lang === 'ur'
-                      ? 'فیز 2 ڈیٹا بیس ٹیبلز: SQL مائیگریشن 004/005 باقی'
-                      : 'Phase 2 database tables: Run SQL 004/005 to enable sync'}
-                </p>
-              </div>
-            </div>
+          <div className="rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-5">
+            <p className="mb-3 font-mono text-[11px] font-medium text-[var(--hc-accent)]">
+              {lang === 'ur' ? 'لاگ ان کے 3 آسان مراحل' : 'How account access works'}
+            </p>
+            <AuthSchematicSvg />
           </div>
 
-          <div className={`border ${border} ${surface} ${cardRadius} p-5`}>
-            <p className="text-xs leading-relaxed text-[#52656E] dark:text-[#A6C0C5]">{t.previewDraftHint}</p>
-            <Link
-              to="/portal"
-              className={`mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 border ${border} px-4 text-sm font-semibold text-[#065664] hover:bg-[#E6F5F6] dark:text-[#8EE0E5] dark:hover:bg-[#14353D] ${btnRadius}`}
-            >
-              <span>{t.goToPortalDraft}</span>
-              <ArrowRight className={`h-4 w-4 ${arrowClass}`} aria-hidden="true" />
-            </Link>
-          </div>
+          <StatusNotice tone={phase2Ready ? 'success' : 'warning'} title={t.connectorNoticeTitle}>
+            <p className="text-xs">{t.connectorNoticeBody}</p>
+            <p className="mt-2 font-mono text-[11px] font-semibold text-[var(--hc-ink)]">
+              {phase2Ready
+                ? lang === 'ur'
+                  ? 'فیز 2 ڈیٹا بیس ٹیبلز: لائیو کنیکٹڈ'
+                  : 'Phase 2 database tables: Connected'
+                : lang === 'ur'
+                  ? 'فیز 2 ڈیٹا بیس ٹیبلز: SQL 004/005 باقی'
+                  : 'Phase 2 database tables: Run SQL 004/005 to enable sync'}
+            </p>
+          </StatusNotice>
         </div>
 
-        {/* Right: Auth Card */}
-        <section className={`border ${border} ${surface} ${cardRadius} p-6 sm:p-8 lg:col-span-7`}>
+        {/* Right: Clean Auth Panel */}
+        <section className="rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-6 sm:p-8 lg:col-span-7">
           {user ? (
             <div className="space-y-4">
               <StatusNotice tone="success" title={lang === 'ur' ? 'آپ سائن ان ہیں' : 'You are signed in'}>
@@ -188,7 +175,7 @@ export function AuthPage() {
               </StatusNotice>
               <Link
                 to="/portal"
-                className={`inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#FF7D43] px-6 text-sm font-semibold text-[#1F2D33] hover:bg-[#F26B30] ${btnRadius}`}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--hc-accent)] px-6 text-sm font-semibold text-[var(--hc-accent-ink)] hover:bg-[var(--hc-accent-hover)]"
               >
                 <span>{t.goToPortalDraft}</span>
                 <ArrowRight className={`h-4 w-4 ${arrowClass}`} aria-hidden="true" />
@@ -196,7 +183,7 @@ export function AuthPage() {
             </div>
           ) : (
             <>
-              <div role="tablist" className={`mb-6 grid grid-cols-4 gap-1 border-b pb-3 ${border}`}>
+              <div role="tablist" className="mb-6 grid grid-cols-4 gap-1 rounded-xl bg-[var(--hc-surface-subtle)] p-1">
                 {([
                   { id: 'signin', label: t.tabs.signin, icon: Lock },
                   { id: 'signup', label: t.tabs.signup, icon: UserPlus },
@@ -212,10 +199,10 @@ export function AuthPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => switchMode(tab.id)}
-                      className={`flex min-h-[44px] flex-col items-center justify-center gap-1 px-1 text-[11px] font-semibold transition-colors sm:flex-row sm:gap-1.5 sm:text-xs ${btnRadius} ${
+                      className={`flex min-h-[42px] flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11px] font-semibold transition-colors sm:flex-row sm:gap-1.5 sm:text-xs ${
                         active
-                          ? 'bg-[#065664] text-white dark:bg-[#0D8C93]'
-                          : 'text-[#4E616A] hover:bg-[#E6F5F6] dark:text-[#B5CCD1] dark:hover:bg-[#133239]'
+                          ? 'bg-[var(--hc-surface)] text-[var(--hc-accent)] shadow-sm'
+                          : 'text-[var(--hc-ink-muted)] hover:text-[var(--hc-ink)]'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -285,16 +272,16 @@ export function AuthPage() {
                               className={`h-1.5 flex-1 rounded-full ${
                                 idx <= strength.score
                                   ? strength.score >= 3
-                                    ? 'bg-[#2E9E5B]'
+                                    ? 'bg-[var(--hc-ok)]'
                                     : strength.score === 2
-                                      ? 'bg-[#FEB83C]'
-                                      : 'bg-[#C62828]'
-                                  : 'bg-[#DCE6E8] dark:bg-[#1E3E46]'
+                                      ? 'bg-[var(--hc-brass)]'
+                                      : 'bg-[var(--hc-err)]'
+                                  : 'bg-[var(--hc-line)]'
                               }`}
                             />
                           ))}
                         </div>
-                        <p className="text-[11px] font-medium text-[#52656E] dark:text-[#A6C0C5]">
+                        <p className="text-[11px] font-medium text-[var(--hc-ink-muted)]">
                           {t.strengthLabels[strength.score]}
                         </p>
                       </div>
@@ -316,12 +303,12 @@ export function AuthPage() {
                 ) : null}
 
                 {mode === 'signup' ? (
-                  <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
+                  <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[var(--hc-ink-muted)]">
                     <input
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#065664]"
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[var(--hc-accent)]"
                     />
                     <span>{t.consentLabel}</span>
                   </label>
@@ -330,7 +317,7 @@ export function AuthPage() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className={`inline-flex min-h-[48px] w-full items-center justify-center bg-[#FF7D43] px-6 text-sm font-semibold text-[#1F2D33] transition-colors hover:bg-[#F26B30] disabled:opacity-60 ${btnRadius}`}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[var(--hc-accent)] px-6 text-sm font-semibold text-[var(--hc-accent-ink)] transition-colors hover:bg-[var(--hc-accent-hover)] disabled:opacity-60"
                 >
                   {busy
                     ? lang === 'ur'
@@ -349,6 +336,15 @@ export function AuthPage() {
           )}
         </section>
       </div>
+
+      <NextStepBar
+        backTo="/join"
+        backLabel={lang === 'ur' ? 'واپس کیٹیگریز پر' : 'Back to Pathways'}
+        nextEyebrow={lang === 'ur' ? 'لاگ ان کے بغیر ڈرافٹ؟' : 'Draft without signing in yet?'}
+        nextTitle={lang === 'ur' ? 'سیدھا ممبر پورٹل کھول کر اپنا ڈرافٹ چیک کریں' : 'Open the Member Portal workspace right now'}
+        nextTo="/portal"
+        nextLabel={t.goToPortalDraft}
+      />
     </div>
   );
 }

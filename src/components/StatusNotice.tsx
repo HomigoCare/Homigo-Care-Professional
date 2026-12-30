@@ -13,24 +13,24 @@ interface StatusNoticeProps {
 
 const TONE_STYLES: Record<NoticeTone, { box: string; iconColor: string }> = {
   info: {
-    box: 'border-[#B9DFE2] bg-[#E6F5F6]/70 text-[#0A3F4A] dark:border-[#1E4B54] dark:bg-[#0F2C33] dark:text-[#DCF2F4]',
-    iconColor: 'text-[#065664] dark:text-[#27B3BC]',
+    box: 'border-[var(--hc-accent)]/25 bg-[var(--hc-accent-soft)] text-[var(--hc-ink)]',
+    iconColor: 'text-[var(--hc-accent)]',
   },
   warning: {
-    box: 'border-[#E6CFA0] bg-[#FFF8EB] text-[#5C3D0E] dark:border-[#5E471C] dark:bg-[#291F0D] dark:text-[#FBE5B8]',
-    iconColor: 'text-[#B7791F] dark:text-[#FEB83C]',
+    box: 'border-[var(--hc-brass)]/35 bg-[var(--hc-brass-soft)] text-[var(--hc-ink)]',
+    iconColor: 'text-[var(--hc-brass)]',
   },
   error: {
-    box: 'border-[#E8B7B7] bg-[#FDF1F1] text-[#6E1717] dark:border-[#632929] dark:bg-[#2A1313] dark:text-[#FAD1D1]',
-    iconColor: 'text-[#C62828] dark:text-[#F28B82]',
+    box: 'border-[var(--hc-err)]/35 bg-[var(--hc-err-soft)] text-[var(--hc-ink)]',
+    iconColor: 'text-[var(--hc-err)]',
   },
   success: {
-    box: 'border-[#B3DFC5] bg-[#EFFAF3] text-[#144B2A] dark:border-[#225438] dark:bg-[#0F281A] dark:text-[#C8F0D8]',
-    iconColor: 'text-[#2E9E5B] dark:text-[#5FD08E]',
+    box: 'border-[var(--hc-ok)]/35 bg-[var(--hc-ok-soft)] text-[var(--hc-ink)]',
+    iconColor: 'text-[var(--hc-ok)]',
   },
   offline: {
-    box: 'border-[#C8D3D8] bg-[#F1F5F6] text-[#1F2D33] dark:border-[#2A4249] dark:bg-[#13262C] dark:text-[#DCE8EB]',
-    iconColor: 'text-[#5B6B73] dark:text-[#A6C0C5]',
+    box: 'border-[var(--hc-line)] bg-[var(--hc-surface-subtle)] text-[var(--hc-ink)]',
+    iconColor: 'text-[var(--hc-ink-muted)]',
   },
 };
 
@@ -56,8 +56,8 @@ export function StatusNotice({ tone, title, children, className = '', role }: St
     >
       <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${style.iconColor}`} aria-hidden="true" />
       <div className="min-w-0 flex-1 space-y-1">
-        {title ? <p className="font-semibold leading-snug">{title}</p> : null}
-        <div className="leading-relaxed">{children}</div>
+        {title ? <p className="font-semibold leading-snug text-[var(--hc-ink)]">{title}</p> : null}
+        <div className="leading-relaxed text-[var(--hc-ink-muted)]">{children}</div>
       </div>
     </div>
   );

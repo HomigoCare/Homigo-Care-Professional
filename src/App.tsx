@@ -11,6 +11,8 @@ import { JoinPage } from './pages/JoinPage';
 import { MemberPortalPage } from './pages/MemberPortalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PoliciesPage } from './pages/PoliciesPage';
+import { RoadmapPage } from './pages/RoadmapPage';
+import { SettingsPage } from './pages/SettingsPage';
 import { TeamPage } from './pages/TeamPage';
 
 function ScrollToTop() {
@@ -29,6 +31,8 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/join" element={<JoinPage />} />
+        <Route path="/roadmap" element={<RoadmapPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="/team" element={<TeamPage />} />
         <Route path="/families" element={<FamiliesPage />} />
         <Route path="/contact" element={<ContactPage />} />

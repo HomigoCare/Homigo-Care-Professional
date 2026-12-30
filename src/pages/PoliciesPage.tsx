@@ -1,179 +1,116 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, FileText } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { StatusNotice } from '../components/StatusNotice';
+import { NextStepBar, PageContextHeader } from '../components/PageContext';
+import { VaultSchematicSvg } from '../components/SvgArtwork';
 
 export function PoliciesPage() {
-  const { slug } = useParams<{ slug?: string }>();
-  const { copy, dir, lang, designMeta, cookieAnalytics, setCookieAnalytics } = useApp();
-  const { cardRadius, border, surface, surfaceAlt, headingFont } = designMeta.styles;
-  const [savedFeedback, setSavedFeedback] = useState<'none' | 'local' | 'synced'>('none');
+  const { copy, lang, cookieAnalytics, setCookieAnalytics } = useApp();
+  const { slug } = useParams();
+  const [cookieStatus, setCookieStatus] = useState<'idle' | 'saved' | 'not_configured' | 'error'>('idle');
 
-  const backArrow = dir === 'rtl' ? ArrowRight : ArrowLeft;
-  const forwardArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
-  const BackIcon = backArrow;
-  const ForwardIcon = forwardArrow;
+  const active = copy.policies.items.find((i) => i.slug === slug) ?? copy.policies.items[0];
 
-  const selected = slug ? copy.policies.items.find((p) => p.slug === slug) : undefined;
-
-  async function handleToggleAnalytics() {
+  async function handleToggleCookie() {
     const res = await setCookieAnalytics(!cookieAnalytics);
-    setSavedFeedback(res === 'saved' ? 'synced' : 'local');
-  }
-
-  if (selected) {
-    return (
-      <div className="hc-enter mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-        <Link
-          to="/policies"
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#065664] hover:underline dark:text-[#5CD3DA]"
-        >
-          <BackIcon className="h-4 w-4" aria-hidden="true" />
-          <span>{copy.policies.backToAll}</span>
-        </Link>
-
-        <header className={`mt-4 space-y-3 border-b pb-6 ${border}`}>
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
-            {copy.policies.kicker}
-          </p>
-          <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
-            {selected.title}
-          </h1>
-          <p className="text-base leading-relaxed text-[#4E616A] dark:text-[#C5DCE0]">
-            {selected.summary}
-          </p>
-        </header>
-
-        <StatusNotice tone="warning" className="mt-6">
-          {copy.policies.draftNotice}
-        </StatusNotice>
-
-        <article className={`mt-8 space-y-8 border ${border} ${surface} ${cardRadius} p-6 sm:p-9`}>
-          {selected.sections.map((section) => (
-            <section key={section.heading} className="space-y-2">
-              <h2 className={`${headingFont} text-xl font-bold text-[#0A3F4A] dark:text-white`}>
-                {section.heading}
-              </h2>
-              <p className="text-[15px] leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-                {section.body}
-              </p>
-            </section>
-          ))}
-
-          {selected.slug === 'cookies' ? (
-            <section className="space-y-4 border-t border-[#E4ECEE] pt-6 dark:border-[#1E3E46]">
-              <h2 className="text-lg font-bold text-[#0A3F4A] dark:text-white">
-                {copy.policies.cookieControlTitle}
-              </h2>
-
-              <div className="rounded-xl border border-[#DCE6E8] bg-[#F5F8F9] p-4 text-sm text-[#3C4F57] dark:border-[#1E3E46] dark:bg-[#0B1F24] dark:text-[#C5DCE0]">
-                {copy.policies.cookieEssentialLabel}
-              </div>
-
-              <div className="flex flex-col gap-4 rounded-xl border border-[#DCE6E8] bg-[#F5F8F9] p-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#1E3E46] dark:bg-[#0B1F24]">
-                <div className="space-y-1">
-                  <p className="text-sm font-semibold text-[#0A3F4A] dark:text-white">
-                    {copy.policies.cookieAnalyticsLabel}
-                  </p>
-                  <p className="text-xs leading-relaxed text-[#52656E] dark:text-[#A6C0C5]">
-                    {copy.policies.cookieAnalyticsHelp}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={cookieAnalytics}
-                  onClick={handleToggleAnalytics}
-                  className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-                    cookieAnalytics ? 'bg-[#0D8C93]' : 'bg-[#B9C9CE] dark:bg-[#294A52]'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-6 w-6 rounded-full bg-white shadow-xs transition-transform ${
-                      cookieAnalytics
-                        ? dir === 'rtl'
-                          ? '-translate-x-1'
-                          : 'translate-x-7'
-                        : dir === 'rtl'
-                          ? '-translate-x-7'
-                          : 'translate-x-1'
-                    }`}
-                  />
-                </button>
-              </div>
-
-              {savedFeedback !== 'none' ? (
-                <p role="status" className="text-xs font-medium text-[#2E9E5B] dark:text-[#5FD08E]">
-                  {copy.policies.cookieSavedNote}
-                </p>
-              ) : null}
-            </section>
-          ) : null}
-        </article>
-      </div>
-    );
+    setCookieStatus(res);
   }
 
   return (
-    <div className="hc-enter mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <header className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
-        <div className="space-y-4 md:col-span-8">
-          <div className="flex items-center gap-3">
-            <img
-              src="/assets/animated/anim-privacy-shield.svg"
-              alt=""
-              aria-hidden="true"
-              className="h-9 w-9 shrink-0"
-            />
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0D8C93] dark:text-[#5CD3DA]">
-              {copy.policies.kicker}
-            </p>
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <PageContextHeader
+        breadcrumbs={[
+          { label: lang === 'ur' ? 'ہوم' : 'Home', to: '/' },
+          { label: copy.policies.title, to: '/policies' },
+          { label: active.title },
+        ]}
+        contextLine={copy.policies.kicker}
+        title={active.title}
+        purpose={active.summary}
+      />
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <aside className="space-y-4 lg:col-span-4">
+          <nav aria-label={copy.policies.title} className="space-y-1 rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-3">
+            {copy.policies.items.map((item) => {
+              const selected = item.slug === active.slug;
+              return (
+                <Link
+                  key={item.slug}
+                  to={`/policies/${item.slug}`}
+                  className={`flex min-h-[42px] items-center rounded-xl px-3.5 text-sm font-medium transition-colors ${
+                    selected
+                      ? 'bg-[var(--hc-accent-soft)] font-semibold text-[var(--hc-accent)]'
+                      : 'text-[var(--hc-ink-muted)] hover:bg-[var(--hc-surface-subtle)] hover:text-[var(--hc-ink)]'
+                  }`}
+                >
+                  {item.title}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-4">
+            <VaultSchematicSvg />
           </div>
-          <h1 className={`${headingFont} text-3xl font-bold tracking-tight text-[#0A3F4A] sm:text-4xl dark:text-white`}>
-            {copy.policies.title}
-          </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-[#42555E] dark:text-[#C5DCE0]">
-            {copy.policies.intro}
-          </p>
-        </div>
-        <div className={`hidden overflow-hidden border ${border} ${surfaceAlt} ${cardRadius} p-3 md:col-span-4 md:block`}>
-          <img
-            src="/assets/workflow/private-vault.webp"
-            alt={lang === 'ur' ? 'رازداری اور محفوظ ڈیٹا کا خاکہ' : 'Data privacy and secure vault illustration'}
-            className="aspect-[16/10] w-full rounded-lg object-cover"
-            loading="lazy"
-          />
-        </div>
-      </header>
+        </aside>
 
-      <StatusNotice tone="warning" className="mt-6">
-        {copy.policies.draftNotice}
-      </StatusNotice>
+        <article className="space-y-6 rounded-2xl border border-[var(--hc-line)] bg-[var(--hc-surface)] p-6 lg:col-span-8 sm:p-8">
+          <StatusNotice tone="warning" title={copy.policies.kicker}>
+            <p>{copy.policies.draftNotice}</p>
+          </StatusNotice>
 
-      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {copy.policies.items.map((item) => (
-          <Link
-            key={item.slug}
-            to={`/policies/${item.slug}`}
-            className={`group flex flex-col justify-between border ${border} ${surface} ${cardRadius} p-6 transition-colors hover:border-[#0D8C93] dark:hover:border-[#27B3BC]`}
-          >
-            <div>
-              <FileText className="h-5 w-5 text-[#065664] dark:text-[#5CD3DA]" aria-hidden="true" />
-              <h2 className="mt-3 text-lg font-semibold text-[#0A3F4A] group-hover:text-[#065664] dark:text-white dark:group-hover:text-[#5CD3DA]">
-                {item.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#52656E] dark:text-[#B5CCD1]">
-                {item.summary}
-              </p>
+          <div className="space-y-5">
+            {active.sections.map((section, idx) => (
+              <div key={section.heading} className="border-b border-[var(--hc-line)] pb-5 last:border-b-0">
+                <h2 className="font-display text-base font-bold text-[var(--hc-ink)]">
+                  <span className="me-2 font-mono text-xs text-[var(--hc-accent)] tabular-nums">0{idx + 1}</span>
+                  {section.heading}
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--hc-ink-muted)]">{section.body}</p>
+              </div>
+            ))}
+          </div>
+
+          {active.slug === 'cookies' ? (
+            <div className="flex flex-col gap-4 rounded-xl border border-[var(--hc-line)] bg-[var(--hc-canvas)] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-1">
+                <p className="font-display text-sm font-bold text-[var(--hc-ink)]">{copy.policies.cookieAnalyticsLabel}</p>
+                <p className="text-xs text-[var(--hc-ink-muted)]">{copy.policies.cookieAnalyticsHelp}</p>
+                {cookieStatus === 'saved' ? <p className="text-xs text-[var(--hc-ok)]">{copy.policies.cookieSavedNote}</p> : null}
+                {cookieStatus === 'not_configured' ? (
+                  <p className="text-xs text-[var(--hc-brass)]">
+                    {lang === 'ur' ? 'مقامی طور پر محفوظ؛ ڈیٹا بیس ٹیبل سیٹ اپ باقی۔' : 'Saved locally; DB consent log pending SQL 002.'}
+                  </p>
+                ) : null}
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={cookieAnalytics}
+                onClick={handleToggleCookie}
+                className={`min-h-[40px] shrink-0 rounded-xl px-4 text-xs font-semibold ${
+                  cookieAnalytics
+                    ? 'bg-[var(--hc-accent)] text-[var(--hc-accent-ink)]'
+                    : 'border border-[var(--hc-line)] bg-[var(--hc-surface)] text-[var(--hc-ink)]'
+                }`}
+              >
+                {cookieAnalytics ? (lang === 'ur' ? 'بند کریں' : 'Turn off') : lang === 'ur' ? 'آن کریں' : 'Enable optional'}
+              </button>
             </div>
-            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#0D8C93] dark:text-[#5CD3DA]">
-              <span>{lang === 'ur' ? 'پڑھیں' : 'Read'}</span>
-              <ForwardIcon className="h-4 w-4" aria-hidden="true" />
-            </span>
-          </Link>
-        ))}
+          ) : null}
+        </article>
       </div>
+
+      <NextStepBar
+        backTo="/"
+        backLabel={lang === 'ur' ? 'واپس ہوم پر' : 'Back to Home'}
+        nextEyebrow={lang === 'ur' ? 'اپنی سیٹنگز دیکھیں' : 'Workspace privacy'}
+        nextTitle={lang === 'ur' ? 'اپنا ڈیٹا ایکسپورٹ یا حذف درخواست دیکھیں' : 'Manage your personal data & consent inside Portal'}
+        nextTo="/portal/privacy"
+        nextLabel={lang === 'ur' ? 'پرائیویسی اور ڈیٹا' : 'Open Privacy Center'}
+      />
     </div>
   );
 }
