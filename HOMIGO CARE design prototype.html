@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOMIGO CARE design prototype</title>
+<meta name="claude:search" content="A clickable design prototype and design system for the HOMIGO CARE website. Browse screens in phone or desktop view, follow screen flows, preview draft Urdu and screen states. It uses sample data and saves nothing.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#065664;--dark:#0A3F4A;--mid:#0D8C93;--turq:#27B3BC;--or:#FF7D43;--gold:#FEB83C;--soft:#E6F5F6;--mist:#F5F8F9;--ink:#1F2D33;--gray:#5B6B73;--line:#D8E5E7;--ok:#2E9E5B;--warn:#B7791F;--err:#C62828;--hd:Poppins,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;background:var(--mist);color:var(--ink)}
+h1,h2,h3{font-family:var(--hd);color:var(--dark);line-height:1.3}
+button,select,input#q{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--teal);color:#fff;padding:10px 16px;display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+.logo{font:700 18px var(--hd)}.logo b{color:var(--or)}
+.top nav{display:flex;gap:6px}.top nav button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:20px;padding:6px 14px}
+.top nav button[aria-current=true]{background:#fff;color:var(--teal);font-weight:600}
+.top small{margin-left:auto;opacity:.85}
+main{max-width:1280px;margin:0 auto;padding:16px}
+</style>
+<header class="top"><div class="logo">HOMIGO <b>CARE</b></div>
+<nav><button data-v="screens">Screens</button><button data-v="flows">Flows</button><button data-v="design">Design</button></nav>
+<small>Prototype. Sample data only, nothing is saved.</small></header>
+<main id="app"></main>
+<style>
+.work{display:grid;grid-template-columns:230px minmax(0,1fr) 280px;gap:16px;align-items:start}
+@media(max-width:1000px){.work{grid-template-columns:minmax(0,1fr)}.list{display:none}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.list{max-height:85vh;overflow:auto}.list h3{font-size:13px;margin:12px 0 4px}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:5px 8px;font-size:13px}
+.list button[aria-current=true]{background:var(--soft);color:var(--teal);font-weight:600}
+input#q,.bar select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}.bar select{width:auto;max-width:100%}
+.tg{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px}.tg[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+#jump{display:none}@media(max-width:1000px){#jump{display:block;width:100%}}
+.frame{margin:0 auto;background:#fff;border:8px solid var(--ink);border-radius:32px;width:100%;max-width:376px;height:700px;display:flex;flex-direction:column;overflow:hidden}
+.frame.desk{max-width:100%;border-width:4px;border-radius:14px;height:640px}
+.shead{background:var(--teal);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font:600 14px var(--hd);gap:8px}
+.shead button{background:none;border:0;color:#fff;font-size:13px;padding:4px 6px}
+.mid{flex:1;display:flex;min-height:0}
+.side{width:170px;background:var(--dark);padding:8px;overflow:auto}.side button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:8px;border-radius:8px;font-size:13px}.side button.on{background:#ffffff22}
+.scroll{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.desk .scroll>*{width:100%;max-width:760px;margin:0 auto}
+.foot{padding:10px 14px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line)}
+.desk .foot{flex-direction:row;justify-content:flex-end}
+.tabs{display:flex;border-top:1px solid var(--line)}.tabs button{flex:1;background:none;border:0;padding:10px 0;font-size:11.5px;color:var(--gray)}.tabs button.on{color:var(--teal);font-weight:600}
+.scroll>*{flex-shrink:0}
+.btn{background:var(--or);color:var(--ink);border:0;border-radius:12px;padding:12px 18px;font:600 14px var(--hd);min-height:46px}
+.btn.s{background:var(--teal);color:#fff}.btn.o{background:#fff;border:1.5px solid var(--teal);color:var(--teal)}.btn.d{background:var(--err);color:#fff}
+.hero{background:var(--soft);border-radius:16px;padding:18px 14px}.hero h2{font-size:22px;margin-bottom:6px}
+.fl label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}.fl div{border:1px solid #B9D4D7;border-radius:12px;padding:10px 12px;color:var(--gray);background:#fff;min-height:44px;display:flex;justify-content:space-between;gap:8px}
+.card{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;text-align:start;width:100%;display:block}
+button.card{box-shadow:0 2px 8px #06566418}
+.card b{display:block;font-family:var(--hd);font-size:14px}.card span{font-size:13px;color:var(--gray)}
+.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--soft);color:var(--teal);margin-top:4px}
+.badge.ok{background:#E5F4EB;color:#1B6B3C}.badge.warn{background:#FFF1DC;color:#7A4F0E}.badge.err{background:#FDE8E8;color:var(--err)}
+.chk{display:flex;gap:10px;font-size:13.5px}.chk i{width:20px;height:20px;border:1.5px solid var(--teal);border-radius:5px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:13px}
+.prog{height:8px;background:var(--line);border-radius:8px}.prog i{display:block;height:100%;background:var(--turq);border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.stats div{background:var(--soft);border-radius:12px;padding:10px;font-size:12px}.stats b{display:block;font:700 22px var(--hd);color:var(--teal)}
+.tblw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}th{text-align:start;background:var(--teal);color:#fff;padding:7px}td{padding:7px;border-bottom:1px solid var(--line)}
+tr[data-go]{cursor:pointer}
+.tl div{border-inline-start:3px solid var(--line);padding:4px 12px;font-size:13.5px}.tl .done{border-color:var(--ok)}.tl .now{border-color:var(--or);font-weight:600}
+.note{border-radius:12px;padding:10px 12px;font-size:13px;background:var(--soft)}.note.warn{background:#FFF1DC}
+.otp{display:flex;gap:6px;direction:ltr}.otp span{flex:1;border:1px solid #B9D4D7;border-radius:10px;text-align:center;padding:10px 0;font:600 18px var(--hd)}
+.qr{width:130px;height:130px;margin:auto;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/20px 20px;border:8px solid #fff;outline:1px solid var(--line)}
+.ur{direction:rtl;font-family:'Noto Nastaliq Urdu',serif;line-height:2.1}.ur h2,.ur h3,.ur .btn,.ur .card b{font-family:'Noto Nastaliq Urdu',serif;line-height:2}
+.state{margin:auto;text-align:center;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.sk{height:52px;background:var(--line);border-radius:12px;opacity:.6}
+.notes h3{font-size:13px;margin:12px 0 3px}.notes p,.notes li{font-size:13px}.notes ul{padding-inline-start:18px}
+.notes a,.link{color:var(--teal);background:none;border:0;text-decoration:underline;font-size:13px}
+</style>
+<style>
+.flow{margin-bottom:14px}.flow h2{font-size:16px;margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.steps{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:stretch}.steps button{border:1px solid var(--teal);background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;text-align:left}.steps small{display:block;color:var(--gray)}.steps i{align-self:center;color:var(--mid);font-style:normal}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.sw button{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;text-align:left}.sw i{display:block;height:56px}.sw span{display:block;padding:8px;font-size:12px}
+.design section{margin-bottom:14px}.design h2{font-size:18px;margin-bottom:10px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<script>
+// block helpers
+const H=t=>['h',t],P=t=>['p',t],HERO=(t,s)=>['hero',t,s],B=(l,g,c)=>['b',l,g,c||''],I=(l,p)=>['in',l,p||''],C=(t,s,g,st,k)=>['card',t,s,g,st,k],K=l=>['chk',l],CH=(...a)=>['chips',a],PR=(n,l)=>['prog',n,l],ST=(...a)=>['stats',a],TB=(h,r,g)=>['tbl',h,r,g],TL=(...a)=>['tl',a],N=(t,k)=>['note',t,k||''];
+const S=[];const G=(group,rows)=>rows.forEach(r=>S.push({group,id:r[0],name:r[1],rel:r[2],why:r[3],b:r[4],extra:r[5]||''}));
+G('Public website',[
+['W01','Home','R0','Explain HOMIGO CARE and invite people to join.',[HERO('Building a More Connected Healthcare Future — Together.','A community of students and healthcare professionals in Islamabad and Rawalpindi.'),B('Join the HOMIGO CARE Community','W03'),B('Explore Our Mission','W02','o'),H('How joining works'),TL(['Create account','now'],['Add profile and documents',''],['Assessment or interview if needed',''],['Review and decision','']),H('Planned ecosystem'),CH('Doctors · Planned','Nurses · Planned','Labs · Planned','Pharmacy · Planned'),C('Meet the team','Approved profiles only','W05'),C('Questions?','FAQ and contact','W07')]],
+['W02','About and vision','R0','Problem, mission and roadmap, separating current from planned.',[H('Our mission'),P('Make healthcare people and services easier to find, trust and connect.'),H('Today'),C('Professional network','Join and have qualifications reviewed','W03','Current','ok'),H('Later'),C('Home healthcare services','Not yet available','W10','Planned','warn'),B('Who can join','W03')]],
+['W03','Who can join','R0','Let visitors pick their category.',[H('Choose your path'),C('Students','Nursing and allied health','W04'),C('Nurses','BSN, Post-RN, diploma and more','W04'),C('Doctors and dentists','MBBS, BDS, specialists','W04'),C('Allied health','DPT, MLT, imaging and more','W04'),C('Core team','Operations, research, technology','W04')]],
+['W04','Category requirements','R1','Show documents and steps before sign-up.',[H('Student requirements'),K('CV'),K('Last semester transcript'),K('One-minute video'),K('Five-stage assessment'),N('Our review is internal. It is not a government licence.'),B('Start application','A01')]],
+['W05','Team and founder','R0','Approved names, roles and photos only.',[H('Our team'),C('Founder','Approved bio and photo go here'),C('Team member (sample)','Role, short background'),B('Contact us','W07','o')]],
+['W06','News and resources','R3','Updates and reviewed health education.',[H('Latest'),CH('News','Blog','Patient education','Events'),C('How review works','Sample article',null,'News'),C('Hand hygiene basics','Sample. Reviewer and date required',null,'Needs review','warn'),B('Subscribe to newsletter','W07','o')]],
+['W07','FAQ and contact','R0','Answer questions and route enquiries.',[H('Contact us'),I('Search questions','Documents, privacy, assessment'),C('Is this a government licence?','No. It is our internal review.'),I('Enquiry type','General ▾'),I('Name'),I('Email'),I('Message'),N('Safety, misconduct and data concerns use a separate confidential route.','warn'),B('Send enquiry','W08')]],
+['W08','Enquiry received','R0','Confirm and give a reference.',[HERO('We received your message','Reference HC-SAMPLE-001. Keep it for follow-up.'),B('Back to home','W01','s')]],
+['W09','Verify a member','R2','Public QR check with consented facts only.',[H('Verify a member'),I('Membership ID','HC-0000-SAMPLE'),B('Check','W09b','s'),P('Or scan the QR code on the member card.')]],
+['W09b','Verification result','R2','Show status without private data.',[C('HC-0000-SAMPLE','Sample Member · Student member','',"✓ Membership valid",'ok'),P('This is a HOMIGO membership. It is not a PMDC, PNMC or AHPC licence.'),B('Check another','W09','o')]],
+['W10','For families','R0','PROPOSED. Interest list without implying a live service.',[HERO('Home healthcare is planned','This is not a booking and not for emergencies.'),I('Name'),I('Email or mobile'),K('You may contact me with news'),B('Join interest list','W08')]],
+['W11','Policies','R0','Privacy, terms, conduct, accessibility.',[H('Policies'),C('Privacy policy','Legal review pending'),C('Terms','Legal review pending'),C('Code of Conduct','Respect, confidentiality, honesty'),C('Accessibility','English, Urdu, keyboard and screen readers')]]]);
+G('Account',[
+['A01','Sign up','R1','Create one account.',[H('Create account'),I('Full legal name'),I('Email'),I('Mobile number','03XX XXXXXXX'),I('Password','••••••••  Show'),K('I accept the Terms and Privacy Policy'),B('Create account','A02'),B('I already have an account','A03','o')]],
+['A02','Verify code','R1','Confirm email or mobile.',[H('Enter your code'),P('We sent a 6-digit code.'),['otp'],P('Resend in 0:45'),B('Verify','M01')]],
+['A03','Sign in','R1','Return to the account.',[H('Sign in'),I('Email or mobile'),I('Password','••••••••  Show'),B('Sign in','M10'),B('Forgot password','A04','o'),B('Create account','A01','o')]],
+['A04','Forgot password','R1','Start recovery.',[H('Reset password'),I('Email or mobile'),B('Send code','A05')]],
+['A05','New password','R1','Set a password and end other sessions.',[H('New password'),['otp'],I('New password','••••••••'),I('Repeat password','••••••••'),N('All other devices will be signed out.'),B('Save password','A03')]]]);
+G('Applicant',[
+['M01','Choose category','R1','Route to the correct form and rules.',[H('I am applying as'),C('Student','Nursing or allied health','M02'),C('Nurse','All nursing pathways','M16'),C('Doctor or dentist','PMDC review','M17'),C('Allied health','Profession-specific review','M18'),C('Core team','Non-clinical roles','M19')]],
+['M02','Personal details','R1','Step 1 of the profile, autosaved.',[PR(20,'Step 1 of 5 · Saved'),H('About you'),I('Full legal name'),I('Date of birth','DD / MM / YYYY'),I('Province','Punjab ▾'),I('City','Rawalpindi ▾'),I('WhatsApp (optional)'),B('Save and continue','M03')]],
+['M03','Academic profile','R1','Student programme and achievements.',[PR(40,'Step 2 of 5'),H('Your studies'),I('Programme','BSN ▾'),I('Institution'),I('Semester','5 ▾'),I('GPA / CGPA and scale','3.20 of 4.0'),H('Top three achievements'),I('Achievement 1'),I('Achievement 2'),I('Achievement 3'),B('Save and continue','M04')]],
+['M04','Clinical exposure','R1','Record placements without patient data.',[PR(60,'Step 3 of 5'),H('Clinical exposure'),C('Sample hospital · Paediatrics','Rotation · 80 hours','','Self-reported','warn'),I('Hospital or institution'),I('Ward and placement type'),I('Dates and hours'),I('Responsibilities and reflection'),N('Never enter patient names, photos or record numbers.','warn'),B('Save and continue','M05'),B('Add another entry','M04','o')]],
+['M05','Documents','R1','Upload and track private files.',[PR(80,'Step 4 of 5'),H('My documents'),C('CV','cv.pdf · 420 KB','M06','✓ Uploaded','ok'),C('Transcript','Required','','Under review'),C('CNIC','Photo is blurred. Upload again.','','Evidence required','warn'),C('Student ID','Recommended','','Not uploaded'),N('Files are private. PDF, DOC, DOCX; images proposed.'),B('Camera or file','M05','o'),B('Continue','M07')]],
+['M06','CV builder','R1','PROPOSED. Help students without a CV.',[H('Build your CV'),I('Profile summary'),I('Education'),I('Skills'),I('Clinical rotations'),I('Certificates'),B('Preview and save CV','M05')]],
+['M07','Review and submit','R1','Check missing items and consent.',[PR(100,'Step 5 of 5'),H('Review'),C('Personal and academic','Complete','M02','✓ Done','ok'),C('Documents','CNIC needs a new photo','M05','Action needed','warn'),K('My information is accurate and documents are mine'),K('I uploaded no patient information'),K('I accept the Code of Conduct'),B('Submit application','M08'),B('Save draft','M10','o')]],
+['M08','Application status','R1','Show progress and the next action.',[C('Next step','Upload your one-minute video','M13','Video pending','warn'),H('Application HC-SAMPLE-014'),TL(['Submitted','done'],['Under review','done'],['Assessment completed','done'],['Video','now'],['Interview if needed',''],['Decision','']),B('Open notifications','M15','o')]],
+['M09','Assessment rules','R2','Explain rules before starting.',[H('Before you start'),C('Five stages','Pass 7 out of 10 in each'),C('Timed questions','45 s knowledge, 75 s scenarios (proposed; original 20 s / 30 s)'),C('Retake','After 7 days'),N('Use a stable connection. Ask for an accommodation before starting.'),K('I understand the rules'),B('Start stage 1','M11'),B('Request help','M22','o')]],
+['M11','Question','R2','One timed question per screen.',[PR(40,'Stage 1 · Question 4 of 10'),N('Time left 0:38','warn'),H('Which action best protects patient confidentiality?'),C('A. Share the case in a group chat','',''),C('B. Discuss it only with the care team','',''),C('C. Post it without the name','',''),C('D. Tell a friend outside work','',''),B('Lock answer and continue','M12')],'Full screen, no menu.'],
+['M12','Assessment results','R2','Show stage scores and retake date.',[H('Your results'),TB(['Stage','Score','Result'],[['General','8/10','Pass'],['Academic','7/10','Pass'],['Discipline','9/10','Pass'],['Scenarios','7/10','Pass'],['Education','Pending','Manual']]),N('A person reviews stage 5.'),B('Continue to video','M13')]],
+['M13','One-minute video','R2','Student introduction or patient education.',[H('Your video'),C('Introduce yourself or teach one patient topic','Urdu, English or both. About 60 seconds.'),N('PROPOSED: private upload. Original rule: Google Drive link.'),B('Choose or record video','M13','o'),C('Status','Nothing submitted','','Pending'),B('Submit video','M14')]],
+['M14','Interview','R2','Schedule and join.',[H('Your interview'),C('Thursday, 11:00 AM PKT (sample)','Online · link shown on the day','','Scheduled'),B('Add to calendar','M14','s'),B('Ask to reschedule','M22','o'),B('Back to dashboard','M10')]],
+['M16','Nurse profile','R1','Qualification pathway and PNMC evidence.',[H('Nursing qualification'),I('Pathway','BSN / Post-RN / Diploma / Other ▾'),I('Institution and year'),I('PNMC registration number'),I('Specialty (needs evidence)'),I('Employer, ward and role'),B('Continue to documents','M05')]],
+['M17','Doctor profile','R1','PMDC review. No student MCQ.',[H('Medical or dental profile'),I('Qualification','MBBS / BDS ▾'),I('Institution and year'),I('PMDC number'),I('Category and specialty'),N('We check current status on the PMDC register.'),B('Continue to documents','M05')]],
+['M18','Allied health profile','R1','Profession-specific evidence and scope.',[H('Allied health'),I('Profession','Physiotherapy ▾'),I('Qualification type','Degree / Diploma ▾'),I('AHPC or other regulator number'),I('Skills within your scope'),B('Continue to documents','M05')]],
+['M19','Core team application','R1','Non-clinical roles.',[H('Core team'),I('Role','Operations ▾'),I('Skills and experience'),I('Portfolio link'),I('Availability and motivation'),N('A CV is required. Interview depends on the role.'),B('Continue to documents','M05')]]]);
+G('Member',[
+['M10','Dashboard','R1','Pending actions and verification by dimension.',[C('Next step','Upload your video','M13','Action needed','warn'),ST(['80%','Profile'],['2','Notices']),H('Verification'),C('Identity','Checked against evidence','','✓ Verified','ok'),C('Academic','Transcript','','Under review'),C('Clinical exposure','Your entries','M04','Self-reported','warn'),C('Membership card','View after approval','M20'),C('Community','Feed and groups','C01')]],
+['M15','Notifications','R1','History and preferences.',[H('Notifications'),C('Evidence needed','New CNIC photo','M05','New','warn'),C('Application received','Reference HC-SAMPLE-014','M08'),C('Notification settings','Choose email and SMS','M23')]],
+['M20','Membership ID','R2','Digital card with QR.',[HERO('HOMIGO CARE member','Sample Member · Student · HC-0000-SAMPLE'),['qr'],C('Status','Since sample date','','✓ Valid','ok'),P('Not a professional licence.'),B('Test public verification','W09b','s'),B('Certificates','M21','o')]],
+['M21','Certificates and portfolio','R3','Proof of participation and work.',[H('Certificates'),C('Workshop attendance','Sample · ID and QR','W09b','Valid','ok'),H('Portfolio'),CH('Achievements','Research','Volunteering','Publications'),N('No university or accredited training is implied.')]],
+['M22','Support','R2','Tickets and confidential reporting.',[H('How can we help?'),I('Category','Account ▾'),I('Describe the problem'),B('Send ticket','M15'),C('Confidential report','Safety, harassment or data breach','W07','Restricted','warn')]],
+['M23','Privacy and account','R1','Visibility, consent, export and delete.',[H('Privacy'),I('Profile photo visibility','Members ▾'),I('Experience visibility','Private ▾'),K('List me in the public directory'),K('Newsletter'),K('WhatsApp messages'),B('Export my data','M15','o'),B('Deactivate account','W01','d'),N('Some records may be kept where the law requires.')]]]);
+G('Community and programmes',[
+['C01','Activity feed','R3','Posts, announcements and reports.',[H('Community'),CH('Feed','Groups','Events','Mentors'),C('Announcement','Journal club next week (sample)','C04','Pinned'),C('Sample Member','What helped you prepare for rotations?'),B('Write a post','C01'),B('Report a post','M22','o'),B('Groups','C02','o')]],
+['C02','Groups','R3','Interest groups with moderators.',[H('Groups'),C('ICU nursing','Open to approved members','C01'),C('Nursing students','Students only','C01'),C('Public health','Resources and events','C01'),B('Messages','C03','o')]],
+['C03','Messages','R3','Direct chat with block and report.',[H('Sample Member'),N('Do not share patient information.','warn'),C('Them','Shall we join the research call?'),C('You','Yes, send me the time.'),I('Write a message'),B('Send','C03','s'),B('Block or report','M22','o')]],
+['C04','Events and calendar','R3','RSVP and reminders.',[H('Events'),C('Journal club','Sample · 6:00 PM PKT · online','','Going','ok'),C('BLS awareness session','Sample · Rawalpindi'),B('RSVP','C04','s'),B('Library','C05','o')]],
+['C05','Resource library','R3','Search reviewed resources.',[I('Search resources'),CH('Guidelines','Research','Career','Templates'),C('Research methods primer','Sample · review date shown'),B('Report outdated','M22','o'),B('Mentorship','C06','o')]],
+['C06','Mentorship','R3','Find a mentor.',[H('Mentors'),C('Sample mentor','Critical care · 1 hour a month'),I('What do you need help with?'),B('Send request','C03'),N('Mentorship is not clinical supervision.'),B('Opportunities','C07','o')]],
+['C07','Opportunities','R3','Internships, scholarships and jobs.',[CH('Internships','Research','Scholarships','Volunteer'),C('Volunteer health awareness day','Sample · Islamabad','','HOMIGO-reviewed'),C('Research assistant call','Sample · member shared','','Member shared','warn'),B('Save and track','C07','s'),B('Research hub','C08','o')]],
+['C08','Research hub','R4','Projects and collaborators.',[H('Projects'),C('Hand hygiene audit (sample)','Seeking 2 students','','Ethics pending','warn'),B('Request to join','C03'),P('A listing is not ethics approval.'),B('Member directory','C09','o')]],
+['C09','Member directory','R4','Approved, consenting members only.',[I('Search by profession or zone'),C('Sample Member','BSN student · Rawalpindi zone','','Identity verified','ok'),P('Phone, email, CNIC and address are never shown.'),B('Volunteering','C10','o')]],
+['C10','Volunteering','R4','Tasks, hours and certificates.',[H('Volunteering'),ST(['12','Hours (sample)'],['1','Task open']),C('Awareness booth','Supervisor assigned'),B('Apply for task','C10'),B('My certificates','M21','o')]],
+['C11','Payments','R4','Manual EasyPaisa or JazzCash proof.',[H('Submit payment proof'),N('No fee is confirmed. This screen appears only for an approved fee.','warn'),I('Method','EasyPaisa / JazzCash ▾'),I('Amount'),I('Transaction ID'),I('Date'),B('Attach receipt','C11','o'),B('Submit for verification','C12')]],
+['C12','Payment status','R4','Receipt only after real verification.',[C('Payment HC-PAY-SAMPLE','Proof submitted','','Under verification','warn'),TL(['Proof submitted','done'],['Checked against account','now'],['Receipt issued','']),B('Back to dashboard','M10')]],
+['C13','Elections','R5','One secret vote per position.',[H('Vote: Zone coordinator'),C('Candidate A (sample)','Statement'),C('Candidate B (sample)','Statement'),N('Your vote is secret and cannot be changed.'),B('Confirm vote','M10')]]]);
+G('Admin',[
+['D01','Queue overview','R1','See what needs attention.',[H('Today'),ST(['14','New'],['6','Evidence'],['3','Interviews'],['2','Tickets']),TB(['Applicant','Category','Status'],[['Sample A','Student','Submitted'],['Sample B','Nurse','Under review'],['Sample C','Doctor','Incomplete']],['D02','D02','D02'])]],
+['D02','Application review','R1','Check each dimension with a reason.',[H('Sample A · Student'),C('Identity','CNIC (opens by short-lived link)','D11','Verified','ok'),C('Academic','Transcript','D11','Under review'),C('Exposure','Self-reported','','Not checked','warn'),I('Decision','Verified / Rejected / Evidence ▾'),I('Reason (required)'),B('Save verification','D01','s'),B('Send for membership decision','D05')],'Verifiers cannot grant membership.'],
+['D03','Question bank','R2','Draft, peer review and publish.',[I('Filter by stage and discipline'),TB(['ID','Stage','Status'],[['Q-101','General','Published'],['Q-102','Nursing','In review'],['Q-103','Scenario','Draft']],['D03b','D03b','D03b']),B('New question','D03b','s')]],
+['D03b','Question editor','R2','Versioned question with second reviewer.',[I('Question'),I('Options A to D'),I('Correct answer'),I('Explanation and source'),I('Reviewer','Must differ from author ▾'),B('Save draft','D03','o'),B('Send for review','D03','s')]],
+['D04','Results and video review','R2','Score stage 5 and videos.',[H('Sample A · Stage 5'),I('Accuracy and safety (4)'),I('Clarity (2)'),I('Professionalism (2)'),I('Referral limits (2)'),I('Notes'),K('I have no conflict of interest'),B('Save score','D06','s')]],
+['D05','Membership decision','R2','Founder or authorised admin decides.',[H('Sample A'),C('Reviewer recommendation','All required checks complete','D02'),I('Reason'),N('The applicant is notified and the action is logged.'),B('Approve membership','D07'),B('Request evidence','D02','o'),B('Reject','D01','d')]],
+['D06','Interviews','R2','Schedule and evaluate.',[TB(['Applicant','Time','Status'],[['Sample A','Thu 11:00','Scheduled'],['Sample B','—','Pending']]),I('Date, time, link or place'),I('Evaluation notes'),I('Recommendation','▾'),B('Save','D05','s')]],
+['D07','Members','R2','Status, roles and revocation.',[I('Search members'),TB(['Member','Zone','Status'],[['Sample A','Rawalpindi','Active'],['Sample D','Islamabad','Suspended']]),B('Revoke selected','D10','d')]],
+['D08','Content manager','R0','Draft, review, publish, archive.',[TB(['Page','Status','Owner'],[['Home','Published','Comms'],['Team','In review','Founder'],['News','Draft','Comms']]),B('New item','D08','s'),B('Preview site','W01','o')]],
+['D09','Users and roles','R1','Grant, expire and revoke access.',[TB(['User','Role','Expires'],[['Sample V','Verifier','30 days'],['Sample Q','Assessment admin','—']]),I('User'),I('Role and scope'),I('Expiry and reason'),I('Re-enter your password','••••••••'),B('Grant role','D10','s')]],
+['D10','Audit log','R1','Read-only record.',[I('Filter by person or action'),TB(['When','Who','Action'],[['10:02','Verifier','Viewed file'],['10:05','Verifier','Verified identity'],['11:30','Admin','Granted role']]),B('Export','D10','o')],'Nobody can edit entries.'],
+['D11','Document viewer','R1','Short-lived, logged access.',[N('This view is logged. Link expires in 5 minutes.','warn'),C('transcript.pdf','Version 2 · preview area'),B('Mark verified','D02','s'),B('Ask for new file','D02','o')]],
+['D12','Finance and reports','R4','Verify payments and reconcile.',[ST(['4','To verify'],['1','Duplicate flag']),TB(['Txn','Amount','Status'],[['SAMPLE-1','Sample','Matched'],['SAMPLE-2','Sample','Duplicate']]),N('Verify against the receiving account, not the screenshot.'),B('Verify matched','D12','s')]]]);
+G('Institution',[
+['N01','Partnership application','R4','Institutions apply.',[H('Partner with us'),I('Legal name'),I('Institution type','▾'),I('Website and address'),I('Representative and official email'),I('Objectives'),B('Submit','N02')]],
+['N02','Institution status','R4','Applying is not partnering.',[C('Sample Institute','Application','','Under review','warn'),TL(['Submitted','done'],['Checks','now'],['Agreement',''],['Verified partner','']),B('View dashboard (after approval)','N03','o')]],
+['N03','Institution dashboard','R4','Representatives, proposals and MoU.',[ST(['2','Representatives'],['1','Proposal']),C('MoU','Draft stage','','Not signed','warn'),B('Submit an opportunity','N04')]],
+['N04','Submit opportunity','R4','Goes to admin review.',[I('Title'),I('Category','Internship ▾'),I('Eligibility and deadline'),I('How to apply'),B('Send for review','N03')]]]);
+const byId=Object.fromEntries(S.map(s=>[s.id,s]));
+const FL=[['Visitor','W01 W03 W04 A01'],['Student applicant','A01 A02 M01 M02 M03 M04 M05 M07 M08 M09 M11 M12 M13 M14 M10'],['Nurse applicant','A01 A02 M01 M16 M05 M07 M08 M14 M10'],['Doctor or dentist','A01 A02 M01 M17 M05 M07 M08 M10'],['Allied health','A01 A02 M01 M18 M05 M07 M08 M10'],['Core team','A01 A02 M01 M19 M05 M07 M14 M10'],['Reviewer','D01 D02 D11 D02 D05'],['Question author','D03 D03b D03'],['Founder decision','D01 D05 D07 D10'],['Password recovery','A03 A04 A05 A03'],['Public verification','M20 W09 W09b'],['Community','M10 C01 C02 C04 C06 C07'],['Payment','C11 C12 D12 C12'],['Institution','N01 N02 N03 N04']];
+// Urdu draft for main screens
+const UR={W01:1,A01:1,A03:1,M01:1,M05:1,M08:1,M10:1};
+const D={'Building a More Connected Healthcare Future — Together.':'مل کر صحت کی دیکھ بھال کا بہتر اور مربوط مستقبل۔','A community of students and healthcare professionals in Islamabad and Rawalpindi.':'اسلام آباد اور راولپنڈی کے طلبہ اور ہیلتھ پروفیشنلز کی کمیونٹی۔','Join the HOMIGO CARE Community':'ہومیگو کیئر کمیونٹی میں شامل ہوں','Explore Our Mission':'ہمارا مقصد جانیں','How joining works':'شمولیت کا طریقہ','Create account':'اکاؤنٹ بنائیں','Add profile and documents':'پروفائل اور دستاویزات شامل کریں','Assessment or interview if needed':'ضرورت ہو تو ٹیسٹ یا انٹرویو','Review and decision':'جائزہ اور فیصلہ','Planned ecosystem':'منصوبہ بند خدمات','Doctors · Planned':'ڈاکٹرز · منصوبہ','Nurses · Planned':'نرسز · منصوبہ','Labs · Planned':'لیبز · منصوبہ','Pharmacy · Planned':'فارمیسی · منصوبہ','Meet the team':'ہماری ٹیم','Approved profiles only':'صرف منظور شدہ پروفائلز','Questions?':'کوئی سوال؟','FAQ and contact':'سوالات اور رابطہ','Full legal name':'پورا قانونی نام','Email':'ای میل','Mobile number':'موبائل نمبر','Password':'پاس ورڈ','I accept the Terms and Privacy Policy':'میں شرائط اور پرائیویسی پالیسی قبول کرتا/کرتی ہوں','I already have an account':'میرا اکاؤنٹ پہلے سے ہے','Sign in':'سائن اِن کریں','Email or mobile':'ای میل یا موبائل','Forgot password':'پاس ورڈ بھول گئے','I am applying as':'میں درخواست دے رہا/رہی ہوں بطور','Student':'طالب علم','Nurse':'نرس','Doctor or dentist':'ڈاکٹر یا ڈینٹسٹ','Allied health':'الائیڈ ہیلتھ','Core team':'کور ٹیم','Nursing or allied health':'نرسنگ یا الائیڈ ہیلتھ','All nursing pathways':'نرسنگ کے تمام راستے','PMDC review':'پی ایم ڈی سی جائزہ','Profession-specific review':'پیشے کے مطابق جائزہ','Non-clinical roles':'غیر طبی ذمہ داریاں','My documents':'میری دستاویزات','Transcript':'ٹرانسکرپٹ','Required':'لازمی','Under review':'زیرِ جائزہ','Student ID':'طالب علم کارڈ','Recommended':'تجویز کردہ','Not uploaded':'اپ لوڈ نہیں ہوا','✓ Uploaded':'✓ اپ لوڈ ہو گیا','Evidence required':'ثبوت درکار','Photo is blurred. Upload again.':'تصویر دھندلی ہے۔ دوبارہ اپ لوڈ کریں۔','Camera or file':'کیمرہ یا فائل','Continue':'آگے بڑھیں','Files are private. PDF, DOC, DOCX; images proposed.':'فائلیں نجی ہیں۔ PDF، DOC، DOCX؛ تصاویر تجویز ہیں۔','Step 4 of 5':'مرحلہ 4 از 5','Next step':'اگلا قدم','Upload your one-minute video':'اپنی ایک منٹ کی ویڈیو اپ لوڈ کریں','Video pending':'ویڈیو باقی ہے','Application HC-SAMPLE-014':'درخواست HC-SAMPLE-014','Submitted':'جمع ہو گئی','Assessment completed':'ٹیسٹ مکمل','Video':'ویڈیو','Interview if needed':'ضرورت ہو تو انٹرویو','Decision':'فیصلہ','Open notifications':'اطلاعات کھولیں','Upload your video':'اپنی ویڈیو اپ لوڈ کریں','Action needed':'کارروائی درکار','Profile':'پروفائل','Notices':'اطلاعات','Verification':'تصدیق','Identity':'شناخت','Checked against evidence':'ثبوت سے جانچا گیا','✓ Verified':'✓ تصدیق شدہ','Academic':'تعلیمی','Clinical exposure':'کلینیکل تجربہ','Your entries':'آپ کے اندراجات','Self-reported':'خود بیان کردہ','Membership card':'ممبرشپ کارڈ','View after approval':'منظوری کے بعد دیکھیں','Community':'کمیونٹی','Feed and groups':'فیڈ اور گروپس','Home':'ہوم','Apply':'درخواست','Docs':'دستاویزات','Alerts':'اطلاعات','Me':'میں'};
+let view='screens',cur='W01',desk=false,ur=false,state='Normal',walk=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tr=false;const t=s=>esc(tr?(D[s]||s):s);
+const btn=b=>`<button class="btn ${b[3]}" data-go="${b[2]}">${t(b[1])}</button>`;
+function block(x){const[k,a,b,c,d,e]=x;
+if(k==='h')return`<h3>${t(a)}</h3>`;if(k==='p')return`<p>${t(a)}</p>`;
+if(k==='hero')return`<div class="hero"><h2>${t(a)}</h2><p>${t(b)}</p></div>`;
+if(k==='in')return`<div class="fl"><label>${t(a)}</label><div>${t(b)}</div></div>`;
+if(k==='card'){const g=c?'button':'div';return`<${g} class="card"${c?` data-go="${c}"`:''}><b>${t(a)}</b><span>${t(b)}</span>${d?`<br><em class="badge ${e||''}" style="font-style:normal">${t(d)}</em>`:''}</${g}>`}
+if(k==='chk')return`<div class="chk"><i></i><span>${t(a)}</span></div>`;
+if(k==='chips')return`<div class="chips">${a.map(v=>`<span>${t(v)}</span>`).join('')}</div>`;
+if(k==='prog')return`<div><small>${t(b)}</small><div class="prog"><i style="width:${a}%"></i></div></div>`;
+if(k==='stats')return`<div class="stats">${a.map(v=>`<div><b>${esc(v[0])}</b>${t(v[1])}</div>`).join('')}</div>`;
+if(k==='tbl')return`<div class="tblw"><table><tr>${a.map(v=>`<th>${t(v)}</th>`).join('')}</tr>${b.map((r,i)=>`<tr${c?` data-go="${c[i]}" tabindex="0"`:''}>${r.map(v=>`<td>${t(v)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+if(k==='tl')return`<div class="tl">${a.map(v=>`<div class="${v[1]}">${v[1]==='done'?'✓ ':''}${t(v[0])}</div>`).join('')}</div>`;
+if(k==='note')return`<div class="note ${b}">${t(a)}</div>`;
+if(k==='otp')return`<div class="otp">${'<span>•</span>'.repeat(6)}</div>`;if(k==='qr')return`<div class="qr" role="img" aria-label="Sample QR code"></div>`;return''}
+const stateHTML={Loading:'<div class="sk"></div><div class="sk"></div><div class="sk"></div><p>Loading…</p>',Empty:'<div class="state"><h3>Nothing here yet</h3><p>Items appear here once added.</p><button class="btn s" data-state="Normal">Add the first one</button></div>',Error:'<div class="state"><h3>Something went wrong</h3><p>Your typed information is kept. Try again.</p><button class="btn" data-state="Normal">Try again</button></div>',Offline:'<div class="state"><h3>You are offline</h3><p>Not saved yet. We will save when you reconnect.</p><button class="btn o" data-state="Normal">Retry</button></div>','No permission':'<div class="state"><h3>You cannot open this</h3><p>Sign in with an account that has access, or contact support.</p><button class="btn s" data-go="A03">Sign in</button></div>'};
+function frame(s){const adm=s.group==='Admin',mem=['Applicant','Member','Community and programmes'].includes(s.group)&&s.id!=='M11';
+tr=ur&&!!UR[s.id];
+const normal=state==='Normal';const bl=s.b.filter(x=>x[0]!=='b'),bs=s.b.filter(x=>x[0]==='b');
+const nav=[['Home','M10'],['Apply','M08'],['Docs','M05'],['Alerts','M15'],['Me','M23']];
+const side=[['Queue','D01'],['Review','D02'],['Questions','D03'],['Videos','D04'],['Decisions','D05'],['Interviews','D06'],['Members','D07'],['Content','D08'],['Roles','D09'],['Audit','D10'],['Finance','D12']];
+return`<div class="frame ${desk?'desk':''}"><div class="shead ${tr?'ur':''}"><span>${adm?'HOMIGO Admin':'HOMIGO CARE'}</span><span>${s.group==='Public website'?`<button data-go="W03">Join</button><button data-go="A03">Login</button><button data-go="W11">Policies</button>`:`<button data-go="W01">Exit</button>`}</span></div>
+<div class="mid">${adm&&desk?`<div class="side">${side.map(n=>`<button class="${n[1]===s.id?'on':''}" data-go="${n[1]}">${n[0]}</button>`).join('')}</div>`:''}<div class="scroll ${tr?'ur':''}" id="scr">${adm&&!desk?`<div class="chips">${side.slice(0,5).map(n=>`<button class="tg" data-go="${n[1]}">${n[0]}</button>`).join('')}</div>`:''}${normal?bl.map(block).join(''):stateHTML[state]}</div></div>
+${normal&&bs.length?`<div class="foot ${tr?'ur':''}">${(desk?[...bs].reverse():bs.slice(0,3)).map(btn).join('')}${!desk&&bs.length>3?bs.slice(3).map(b=>`<button class="link" data-go="${b[2]}">${t(b[1])}</button>`).join(''):''}</div>`:''}
+${mem&&!desk?`<div class="tabs">${nav.map(n=>`<button class="${n[1]===s.id?'on':''}" data-go="${n[1]}">${t(n[0])}</button>`).join('')}</div>`:''}</div>`}
+const who={'Public website':'Anyone','Account':'Anyone with an account or signing up','Applicant':'Signed-in applicant, own records only','Member':'Signed-in user, own records only','Community and programmes':'Approved members with permission','Admin':'Assigned admin roles, MFA, logged','Institution':'Verified representative'};
+function notes(s){const f=s.b.filter(x=>x[0]==='in'||x[0]==='chk').map(x=>x[1]);const go=[...new Set(s.b.flatMap(x=>x[0]==='b'?[x[2]]:x[0]==='card'&&x[3]?[x[3]]:x[0]==='tbl'&&x[3]?x[3]:[]))].filter(g=>g!==s.id&&byId[g]);
+const from=S.filter(o=>o!==s&&o.b.some(x=>(x[0]==='b'&&x[2]===s.id)||(x[0]==='card'&&x[3]===s.id)||(x[0]==='tbl'&&x[3]&&x[3].includes(s.id))));
+const li=a=>a.length?`<ul>${a.map(i=>`<li><button class="link" data-go="${i}">${i} ${esc(byId[i].name)}</button></li>`).join('')}</ul>`:'<p>—</p>';
+return`<div class="panel notes"><h2 style="font-size:16px">${s.id} · ${esc(s.name)}</h2><span class="badge">Release ${s.rel}</span><h3>Purpose</h3><p>${esc(s.why)} ${esc(s.extra)}</p><h3>Who can see it</h3><p>${who[s.group]}</p>${f.length?`<h3>Fields</h3><ul>${f.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}<h3>Goes to</h3>${li(go)}<h3>Reached from</h3>${li(from.map(o=>o.id).slice(0,8))}<h3>States to build</h3><p>Loading, empty, success, error, offline, expired session, no permission.</p></div>`}
+function screens(){const s=byId[cur],groups=[...new Set(S.map(x=>x.group))];
+const w=walk&&walk.ids[walk.i]===cur;
+return`<div class="work"><aside class="panel list"><input id="q" placeholder="Search name or ID" aria-label="Search screens"><p style="font-size:12px;margin-top:6px">${S.length} screens</p>${groups.map(g=>`<div class="g"><h3>${g}</h3>${S.filter(x=>x.group===g).map(x=>`<button data-go="${x.id}" aria-current="${x.id===cur}">${x.id} ${esc(x.name)}</button>`).join('')}</div>`).join('')}</aside>
+<div><div class="bar"><select id="jump" aria-label="Choose screen">${groups.map(g=>`<optgroup label="${g}">${S.filter(x=>x.group===g).map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>${x.id} ${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select>
+<button class="tg" data-t="desk" aria-pressed="${desk}">Desktop view</button>${UR[cur]?`<button class="tg" data-t="ur" aria-pressed="${ur}">اردو draft</button>`:''}
+<select id="st" aria-label="Screen state">${['Normal',...Object.keys(stateHTML)].map(v=>`<option${v===state?' selected':''}>${v}</option>`).join('')}</select></div>
+${w?`<div class="bar"><button class="tg" data-w="-1">← Back</button><b>${walk.name} ${walk.i+1}/${walk.ids.length}</b><button class="tg" data-w="1">Next →</button></div>`:''}
+${frame(s)}</div>${notes(s)}</div>`}
+function flows(){return`<h1 style="font-size:22px;margin-bottom:12px">Screen flows</h1>${FL.map((f,i)=>`<div class="panel flow"><h2>${f[0]}<button class="btn s" data-walk="${i}">Walk through</button></h2><div class="steps">${f[1].split(' ').map(id=>`<button data-go="${id}"><small>${id}</small>${esc(byId[id].name)}</button>`).join('<i>→</i>')}</div></div>`).join('')}
+<div class="panel"><h2 style="font-size:16px">Branches</h2><p>Missing documents: Submit → Incomplete → Documents. Reviewer needs proof: Evidence required → upload → Under review. Failed stage: wait 7 days → retake. Rejected: reason and appeal date → Under review.</p></div>`}
+const colors=[['Deep teal','#065664','Primary, headings'],['Dark teal','#0A3F4A','Footer, pressed'],['Teal','#0D8C93','Icons'],['Turquoise','#27B3BC','Progress'],['Orange','#FF7D43','Main action, ink text'],['Gold','#FEB83C','Badges'],['Soft teal','#E6F5F6','Sections'],['Mist','#F5F8F9','Background'],['Ink','#1F2D33','Body text'],['Gray','#5B6B73','Secondary'],['Success','#2E9E5B','With icon and word'],['Warning','#B7791F','With icon and word'],['Error','#C62828','With icon and word']];
+function design(){const sec=(h,c)=>`<section class="panel"><h2>${h}</h2>${c}</section>`;const tbl=(h,r)=>block(TB(h,r));tr=false;
+return`<div class="design">${sec('Colours (tap to copy)',`<div class="sw">${colors.map(c=>`<button data-copy="${c[1]}"><i style="background:${c[1]}"></i><span><b>${c[0]}</b><br>${c[1]}<br>${c[2]}</span></button>`).join('')}</div>`)}
+${sec('Type',`<h1 style="font-size:28px">Heading 1 · Poppins 28/44</h1><h2>Heading 2 · 22/32</h2><h3>Heading 3 · 18</h3><p style="font-size:16px">Body · Inter 16. Small text is never below 14 px for required reading.</p><p class="ur" style="font-size:18px">اردو · نوٹو نستعلیق، لائن ہائٹ 1.9</p>`)}
+${sec('Buttons',`<div class="row"><button class="btn">Main action</button><button class="btn s">Primary</button><button class="btn o">Secondary</button><button class="btn d">Destructive</button><button class="btn s" disabled style="opacity:.45">Disabled</button></div><p>Height 48 px, radius 12 px. One orange action per screen.</p>`)}
+${sec('Inputs, cards and status',`<div style="max-width:360px;display:grid;gap:10px">${block(I('Label always visible','Helper or example'))}${block(C('Card title','Status and one next action','','✓ Verified','ok'))}<div class="row"><span class="badge">Under review</span><span class="badge ok">✓ Verified</span><span class="badge warn">! Evidence required</span><span class="badge err">✕ Rejected</span></div></div>`)}
+${sec('Spacing and shape',tbl(['Token','Value'],[['Spacing','4, 8, 16, 24, 32, 48 px'],['Radius','12 controls, 16 cards'],['Tap target','48 px'],['Focus ring','3 px orange'],['Phone design width','360 px first'],['Icons','Lucide, 2 px line']]))}
+${sec('Logo and imagery',`<p>Icon: house, hands and heart. HOMIGO in teal, CARE in orange. Clear space equals the heart height. No stretching, shadows or recolouring. This prototype uses a text logo until you supply the file.</p><p>Photos need written permission. No patient faces, records or fake testimonials.</p>`)}
+${sec('Words',tbl(['Say','Avoid'],[['Reviewed','Government verified'],['Planned','Available now'],['Join our community','Guaranteed job'],['Screening assessment','Licence exam']]))}</div>`}
+function render(){const a=document.getElementById('app');const y=window.scrollY;
+a.innerHTML=view==='screens'?screens():view==='flows'?flows():design();
+document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+const l=a.querySelector('.list'),c=l&&l.querySelector('[aria-current=true]');if(c)l.scrollTop=c.offsetTop-l.offsetTop-200;window.scrollTo(0,y)}
+function go(id,keep){if(!byId[id])return;cur=id;view='screens';state='Normal';if(!keep&&walk){const i=walk.ids.indexOf(id);if(i<0)walk=null;else walk.i=i}try{history.replaceState(null,'','#'+id)}catch(e){}render()}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-v],[data-t],[data-w],[data-walk],[data-state],[data-copy]');if(!el)return;const d=el.dataset;
+if(d.go){const fromFlow=view==='flows';if(fromFlow)walk=null;go(d.go);if(fromFlow)scrollTo(0,0)}
+else if(d.v){view=d.v;try{history.replaceState(null,'','#'+(view==='screens'?cur:view))}catch(x){}render();scrollTo(0,0)}
+else if(d.t){d.t==='desk'?desk=!desk:ur=!ur;render()}
+else if(d.walk){const f=FL[+d.walk];walk={name:f[0],ids:f[1].split(' '),i:0};go(walk.ids[0],true);scrollTo(0,0)}
+else if(d.w){walk.i=(walk.i+ +d.w+walk.ids.length)%walk.ids.length;go(walk.ids[walk.i],true)}
+else if(d.state){state=d.state;render()}
+else if(d.copy){try{navigator.clipboard.writeText(d.copy).then(()=>{el.querySelector('b').textContent='Copied'},()=>{})}catch(x){}}});
+document.addEventListener('change',e=>{if(e.target.id==='jump')go(e.target.value);if(e.target.id==='st'){state=e.target.value;render()}});
+document.addEventListener('input',e=>{if(e.target.id!=='q')return;const v=e.target.value.toLowerCase();document.querySelectorAll('.list .g').forEach(g=>{let n=0;g.querySelectorAll('button').forEach(b=>{const m=b.textContent.toLowerCase().includes(v);b.style.display=m?'':'none';n+=m});g.style.display=n?'':'none'})});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-go]'))go(e.target.dataset.go)});
+function fromHash(){const h=location.hash.slice(1);if(h==='flows'||h==='design')view=h;else if(byId[h]){view='screens';cur=h}render()}
+addEventListener('hashchange',fromHash);fromHash();
+</script></body></html>
