@@ -46,22 +46,38 @@
 5. **12 Pending rules:** Age boundary, student video method (Drive vs private upload; free Supabase limit 50 MB), retake rule, question timing, image upload formats, Student ID, CV builder, nurse MCQ, directory gate (50), proctoring/back-nav, recovery holder, legal/Urdu reviews.
 
 ## 5. Done
-- [x] Cloned public repo `Homigo-Care-Professional` and inspected all files.
-- [x] Read all 5 PDFs (137 pages), all 6 `.md` files, full `prototype.html`, all Stage 1 source files, and all 19 images (brand logos + flowcharts + onboarding slides + WA0150 screenshot).
-- [x] Extracted both zip archives (`HOMIGO_CARE_assets (1).zip`: 90 files, `homigo-care-web-stage1.zip`: 16 files).
-- [x] Moved all reference materials into `docs/reference/` (clean root folder) with `docs/reference/INDEX.md`.
-- [x] Created `docs/FEATURES.md`, `docs/SCREENS.md`, `docs/ROADMAP.md`, and `PROJECT.md`.
+- [x] Cloned public repo `Homigo-Care-Professional` and inspected all files (5 PDFs, 6 `.md`, `prototype.html`, Stage 1 zip, 19 images).
+- [x] Moved all reference materials into `docs/reference/` with `docs/reference/INDEX.md`; created `docs/FEATURES.md`, `docs/SCREENS.md`, `docs/ROADMAP.md`, and `docs/CONNECTIONS_GUIDE.md`.
+- [x] **Phase 0 (Foundation & Connectors):**
+  - Locked `metadata.json` and `index.html` SEO/OG/favicon/manifest metadata.
+  - Installed `@supabase/supabase-js` and `react-router-dom`.
+  - Copied official HOMIGO CARE website brand assets into `/public/brand/{img,svg,favicon,pwa,social}/`.
+  - Created Cloudflare Pages config (`/public/_redirects`), `/public/robots.txt`, `/public/sitemap.xml`, `/public/manifest.webmanifest`, and `/.env.example`.
+  - Created real Supabase SQL migrations (`/supabase/migrations/001_enquiries.sql`, `002_consents_and_newsletter.sql`, commented Phase 2/3 reference `003_phase2_auth_profiles_blueprint.sql`) with insert-only deny-by-default RLS.
+  - Created Cloudflare Turnstile Edge Function (`/supabase/functions/submit-enquiry/index.ts`) with CORS allowlist, honeypot check, validation, and `service_role` insert.
+- [x] **Phase 1 (Stage 1b / R0 Public Website — Dual Mobile + Desktop):**
+  - Pure decoupled logic & Supabase client: `src/lib/supabase.ts`, `src/lib/validation.ts`, `src/lib/enquiries.ts`, `src/lib/validation.test.ts`.
+  - Complete bilingual EN (LTR) / UR (RTL) content dictionary (`src/content/siteContent.ts`) — zero fake stats, fake team members, or booking claims.
+  - Tailwind v4 light/dark theme tokens + unlayered `Noto Nastaliq Urdu` RTL typography overrides (`src/index.css`).
+  - Dual layout (`src/components/Layout.tsx`): 3-zone sticky desktop top bar (`69px`), compact mobile header (`53px`) + fixed 5-tab Android bottom bar (`61px`, 13.5% of 844px viewport), slide-over drawer, offline banner, and Dark Teal footer with real newsletter signup.
+  - All Phase 1 pages: `/`, `/about`, `/join` (interactive 5-pathway tabs), `/team` (approved Founder + planned governance roles), `/families` (non-booking disclaimer + real `family_interest` form), `/contact` (searchable FAQ + routed enquiry + confidential report switch), `/policies` & `/policies/:slug` (incl. interactive opt-in cookie analytics switch), and `404`.
+- [x] **Verification completed:**
+  - Unit tests (`npx --yes tsx --test src/lib/validation.test.ts`): **10/10 passed**.
+  - Dependency audit (`bun audit`): **0 vulnerabilities** (272 packages).
+  - Browser verification (Playwright CLI, 2 rounds): Desktop `1440x900` (Light, Dark, Urdu RTL, Contact), Mobile `390x844` (EN & UR) & `360px` — `0` horizontal overflow, `0` console errors/warnings, all brand images loaded.
+  - Fixed Urdu `Noto Nastaliq Urdu` heading line-height collision caught in Round 1 screenshot review, localized micro-labels (`Copy`/`Copied`/`Read`), and added `5 pathways` / `5 کیٹیگریز` label in hero card.
 
-## 6. Pending
-- [ ] Founder review & approval of `FEATURES.md`, `SCREENS.md`, `ROADMAP.md`, and Stage 1b plan.
-- [ ] Founder confirmation on React 18 vs 19 / Tailwind v4 vs plain CSS, and Supabase project URL + anon key for testing Stage 1/1b form.
-- [ ] Build **Stage 1b / R0** public dual-design website (after approval).
-- [ ] Clean up original root-level clutter in the GitHub repo once synced (via GitHub panel push/sync — note: cloning locally does not auto-delete files on GitHub remote until pushed/PR'd).
-- [ ] Lock `metadata.json` and `index.html` title/description to HOMIGO CARE when Stage 1b coding begins.
+## 6. Pending (Action Required / Next Phases)
+- [ ] **Connect real Supabase project:** Create Supabase project, run `001_enquiries.sql` and `002_consents_and_newsletter.sql`, copy URL + anon key into `.env.local` (and Cloudflare Pages Env Vars). See `docs/CONNECTIONS_GUIDE.md`.
+- [ ] **Optional Turnstile + Edge Function:** Add `TURNSTILE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ALLOWED_ORIGIN` in Supabase Edge Function secrets, deploy `submit-enquiry`, and set `VITE_ENABLE_EDGE_ENQUIRY=true`.
+- [ ] **Verify live DB inserts:** After keys are added, submit real test rows on `/contact`, `/families`, and footer newsletter and confirm they appear in Supabase Table Editor.
+- [ ] **GitHub sync & cleanup:** Push changes via the GitHub panel and remove old root clutter once synced.
+- [ ] **Human reviews before real public launch:** Formal Pakistani legal review of draft Policies (PECA 2016 / data protection) and native clinical Urdu copy review.
+- [ ] **Phase 2 / Stage 2+:** Auth, profiles, private document vault, granular admin review, 5-stage screening assessments, QR membership IDs.
 
 ## 7. Bugs / Risks
-- **Workspace starter files vs GitHub root:** Raw files are currently copied under `docs/reference/` in this AI Studio workspace (NOT deleted from remote GitHub yet; remote GitHub cleanup requires pushing changes from the GitHub panel).
-- **Supabase not yet connected:** No `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` configured yet; Stage 1 enquiry form has NOT been tested against a live DB.
+- **Live DB not connected in this workspace:** `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are intentionally blank until supplied by the founder; forms honestly display `"Database connection pending"` instead of faking success.
 - **Asset note:** 3D house-hands-heart icon is raster PNG/WebP only; official vector SVG from designer is still pending.
-- **Legal / Urdu drafts:** Privacy Policy, Terms of Use, Code of Conduct, and Urdu text are unreviewed drafts — must be reviewed before real launch.
-- **Duplicate images:** `1798597626335.jpg` & `1798597627353.jpg` are byte-identical; `IMG-20260922-WA0003/0004/0008.jpg` are compressed copies of the high-res logo files.
+- **Legal / Urdu drafts:** Privacy Policy, Terms of Use, Code of Conduct, and Urdu text are drafts awaiting formal review before launch.
+- **Remote GitHub cleanup:** Reference files are organized inside `docs/reference/` locally; remote repo root still reflects previous push until synced.
+- **Duplicate images:** `1798597626335.jpg` & `1798597627353.jpg` are byte-identical; `IMG-20260922-WA0003/0004/0008.jpg` are compressed copies of high-res logos.

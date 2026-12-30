@@ -1,1 +1,176 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand Palette (Handoff Guide & V3) */
+  --color-hc-deep: #065664;
+  --color-hc-dark: #0A3F4A;
+  --color-hc-teal: #0D8C93;
+  --color-hc-turq: #27B3BC;
+  --color-hc-orange: #FF7D43;
+  --color-hc-orange-hover: #F26B30;
+  --color-hc-gold: #FEB83C;
+  --color-hc-soft: #E6F5F6;
+  --color-hc-mist: #F5F8F9;
+  --color-hc-ink: #1F2D33;
+  --color-hc-gray: #5B6B73;
+  --color-hc-line: #DCE6E8;
+  --color-hc-ok: #2E9E5B;
+  --color-hc-warn: #B7791F;
+  --color-hc-err: #C62828;
+
+  /* Dark Mode Surfaces */
+  --color-hc-night: #08181C;
+  --color-hc-night-card: #0F262C;
+  --color-hc-night-line: #1E3E46;
+  --color-hc-night-ink: #EDF5F6;
+  --color-hc-night-muted: #A6C0C5;
+
+  /* Typography */
+  --font-display: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Tahoma", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F8F9;
+    color: #1F2D33;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #08181C;
+    color: #EDF5F6;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: inherit;
+    color: inherit;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #FF7D43;
+    outline-offset: 2px;
+  }
+}
+
+/* Unlayered Urdu Nastaliq overrides so Tailwind leading-* utilities never collapse vertical glyph clearance */
+html[lang="ur"] {
+  font-family: var(--font-urdu);
+  font-size: 16px;
+  line-height: 2;
+}
+
+html[lang="ur"] h1 {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.7rem, 3.1vw, 2.5rem);
+  line-height: 2.15;
+  letter-spacing: 0;
+  padding-top: 0.15em;
+  padding-bottom: 0.15em;
+}
+
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ur"] h4,
+html[lang="ur"] h5,
+html[lang="ur"] h6 {
+  font-family: var(--font-urdu);
+  line-height: 2.05;
+  letter-spacing: 0;
+}
+
+html[lang="ur"] p,
+html[lang="ur"] li,
+html[lang="ur"] label,
+html[lang="ur"] button,
+html[lang="ur"] a,
+html[lang="ur"] dt,
+html[lang="ur"] dd {
+  font-family: var(--font-urdu);
+  line-height: 2;
+  letter-spacing: 0;
+}
+
+html[lang="ur"] .uppercase {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes hc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hc-enter {
+  animation: hc-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hc-enter {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Visually hidden skip link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  background: #065664;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Subtle architectural grid background for hero only */
+.hc-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 86, 100, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 86, 100, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+html.dark .hc-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(39, 179, 188, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 179, 188, 0.07) 1px, transparent 1px);
+}

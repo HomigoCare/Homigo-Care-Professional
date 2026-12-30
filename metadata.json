@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "HOMIGO CARE",
+  "description": "HOMIGO CARE — Building a connected healthcare community of students and professionals in Islamabad and Rawalpindi. Because Care Begins at Home.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
