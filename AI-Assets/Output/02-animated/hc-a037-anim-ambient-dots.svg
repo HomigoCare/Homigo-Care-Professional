@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <style>
+    @keyframes d1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(26px,-22px); } }
+    @keyframes d2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-24px,18px); } }
+    .a { animation: d1 6s ease-in-out infinite; }
+    .b { animation: d2 6s ease-in-out infinite; }
+  </style>
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+  <path d="M-40 780 Q520 620 1040 820 T2020 710" fill="none" stroke="#E6F5F6" stroke-width="3"/>
+  <path d="M-60 280 Q680 460 1280 220 T2040 340" fill="none" stroke="#27B3BC" stroke-width="1.5" opacity="0.16"/>
+  <circle cx="280" cy="240" r="110" fill="#E6F5F6" opacity="0.55" class="a"/>
+  <circle cx="1620" cy="310" r="140" fill="#27B3BC" opacity="0.10" class="b"/>
+  <circle cx="1420" cy="810" r="95" fill="#E6F5F6" opacity="0.65" class="a"/>
+  <circle cx="520" cy="860" r="70" fill="#27B3BC" opacity="0.12" class="b"/>
+  <circle cx="980" cy="210" r="46" fill="#27B3BC" opacity="0.10" class="a"/>
+  <circle cx="1140" cy="610" r="18" fill="#FF7D43" opacity="0.14" class="b"/>
+</svg>

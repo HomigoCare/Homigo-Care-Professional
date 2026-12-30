@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <style>
+    @keyframes ripple { 0% { r: 130; opacity: 0.5; } 100% { r: 260; opacity: 0; } }
+    @keyframes sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    .rip { animation: ripple 2.8s ease-out infinite; }
+    .rip2 { animation: ripple 2.8s ease-out 1.4s infinite; }
+    .sh { transform-origin: 300px 300px; animation: sway 3s ease-in-out infinite; }
+  </style>
+  <rect width="600" height="600" fill="#FFFFFF"/>
+  <circle cx="300" cy="300" r="130" fill="none" stroke="#27B3BC" stroke-width="5" class="rip"/>
+  <circle cx="300" cy="300" r="130" fill="none" stroke="#0D8C93" stroke-width="4" class="rip2"/>
+  <g class="sh">
+    <path d="M300 135 L425 186 V295 C425 385, 300 458, 300 458 C300 458, 175 385, 175 295 V186 Z" fill="#065664"/>
+    <path d="M300 164 L398 205 V292 C398 362, 300 424, 300 424 C300 424, 202 362, 202 292 V205 Z" fill="#0D8C93" opacity="0.45"/>
+    <circle cx="300" cy="272" r="24" fill="#FF7D43"/>
+    <path d="M291 286 L309 286 L316 332 L284 332 Z" fill="#FF7D43"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720">
+  <style>
+    @keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+    @keyframes shd { 0%,100% { rx: 95; opacity: 0.14; } 50% { rx: 72; opacity: 0.08; } }
+    .emb { animation: floatY 3.6s ease-in-out infinite; }
+    .sh { animation: shd 3.6s ease-in-out infinite; }
+  </style>
+  <rect width="720" height="720" fill="#FFFFFF"/>
+  <ellipse cx="360" cy="545" rx="95" ry="18" fill="#065664" class="sh"/>
+  <g class="emb">
+    <path d="M225 465 V320 A135 135 0 0 1 495 320 V465" fill="none" stroke="#0D8C93" stroke-width="28" stroke-linecap="round"/>
+    <path d="M360 412 C360 412 280 356 280 296 A44 44 0 0 1 360 274 A44 44 0 0 1 440 296 C440 356 360 412 360 412 Z" fill="#FF7D43"/>
+  </g>
+</svg>
